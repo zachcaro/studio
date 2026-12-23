@@ -35,10 +35,7 @@ Targets for real visitors: LCP 2.5s or less, INP 200ms or less, CLS 0.1 or less 
 
 ## 3. Safe
 
-- Secrets live in environment variables. Nothing secret starts with `NEXT_PUBLIC_`.
-- Forms: check input on the server, block spam, limit repeats, and show clear success and error messages. Send a real test.
-- Run `npm audit --omit=dev`. Add basic security headers.
-- Collecting personal details needs a privacy page.
+Run `safety-audit` for both legal and security. Do not launch with a High risk open, or while a policy still has blanks. Send one real test through every form.
 
 ## 4. Check
 
@@ -58,7 +55,7 @@ Default host: Vercel. Its free plan is for personal, non-commercial use, so clie
 1. Connect the repo and deploy a preview. Vercel hides previews from search, so a `noindex` FAIL is expected there but not on the live site.
 2. Get approval on the preview link.
 3. The client owns the domain. Ask before changing DNS, and never touch email (MX) records.
-4. Launch, then run the check again on the live address.
+4. Launch, then run this check and the `safety-audit` checker again on the live address.
 5. Set up Search Console, submit the sitemap, and add the site to the Google Business Profile.
 6. Record how to undo it: the last good deployment and any DNS changes.
 

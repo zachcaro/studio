@@ -15,7 +15,7 @@ Until `DESIGN.md` exists, the current look is an unstyled placeholder, not the c
 `{{STUDIO_PATH}}` holds Zach's references and glossaries, shared by all his sites. Open only the file you need:
 
 - `references/sites.md` and `references/images/`: sites he likes, by style and use
-- `docs/glossary-visual-styles.md`, `docs/glossary-ui-ux.md`, `docs/glossary-seo.md`, `docs/glossary-code.md`: what he means by a term. Check when he uses a style name or a word that could mean two things.
+- `docs/glossary-visual-styles.md`, `docs/glossary-ui-ux.md`, `docs/glossary-seo.md`, `docs/glossary-code.md`, `docs/glossary-legal.md`, `docs/glossary-security.md`: what he means by a term. Check when he uses a style name or a word that could mean two things.
 
 The two or three references chosen for this site are in `brand/brand.md`, with screenshots in `brand/references/`. Follow those; do not blend in the rest of the collection. If the studio folder is missing, work from `brand/`.
 
@@ -23,7 +23,8 @@ The two or three references chosen for this site are in `brand/brand.md`, with s
 
 1. `brand-kit`: collect the brand, set the direction, build one screen at a time with `impeccable`
 2. `library`: when a page needs a component or motion. `shadcn` installs it.
-3. `deploy`: before anything goes live
+3. `safety-audit`: after adding a form, login, payment, embed or tracking script
+4. `deploy`: before anything goes live
 
 Use `save-to-studio` when Zach finds a reference or term worth keeping.
 
@@ -36,6 +37,7 @@ Use `save-to-studio` when Zach finds a reference or term worth keeping.
 - Base UI components use `render={<Button />}`, not `asChild`.
 - Matching parts look and behave the same everywhere. Headings, buttons and labels use title case.
 - Never invent reviews, prices, awards or facts.
+- Ask before adding a login, database, tracker or embed. Each one adds legal or security risk.
 - Never commit secrets, signed documents or private client details.
 - Add each new page to `src/app/sitemap.ts`.
 - Before saying it is done, run `npm run build` and `npm run lint`, and check 375px and 1280px widths.

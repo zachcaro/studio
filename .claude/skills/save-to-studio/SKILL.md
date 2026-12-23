@@ -25,8 +25,8 @@ If the site is already listed, update its row.
 
 ## A Term
 
-1. Search all four glossaries first. Improve an existing row instead of adding a duplicate.
-2. Pick the file: how it feels (`glossary-ui-ux.md`), how it looks (`glossary-visual-styles.md`), how people find it (`glossary-seo.md`), or what it is built with (`glossary-code.md`).
+1. Search all six glossaries first. Improve an existing row instead of adding a duplicate.
+2. Pick the file: how it feels (`glossary-ui-ux.md`), how it looks (`glossary-visual-styles.md`), how people find it (`glossary-seo.md`), what it is built with (`glossary-code.md`), what could get someone sued (`glossary-legal.md`), or what could get it hacked (`glossary-security.md`). Legal terms need a current official source.
 3. Add it to the table it fits, A–Z. If no table fits, add a new heading and table with the same columns.
 
 ## A Library or Lesson

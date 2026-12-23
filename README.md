@@ -4,7 +4,7 @@ My reference library for designing websites with Claude Code, plus a playground 
 
 | Folder | What It Is |
 |---|---|
-| `docs/` | Four glossaries (UI/UX, visual styles, SEO, code) and business templates |
+| `docs/` | Six glossaries (UI/UX, visual styles, SEO, code, legal, security) and business templates |
 | `playground/` | A working Next.js app with every shadcn/ui component installed |
 | `references/` | Sites I like, and screenshots |
 | `.claude/skills/` | The skills below, plus my ranked library list in `library/libraries.md` |
@@ -20,8 +20,9 @@ The studio is the workshop. Each site gets its own folder and its own private re
 | 2 | Studio | Type `/new-site` and give it a name. It suggests two or three references that fit |
 | 3 | New site | Open the new folder in Claude Code and type `/brand-kit` |
 | 4 | New site | Build one page at a time. `/library` helps when a page needs a piece |
-| 5 | New site | Type `/deploy` to check it, preview it, then launch |
-| 6 | Either | Type `/save-to-studio` to keep a new reference, term, library or lesson |
+| 5 | New site | Type `/safety-audit` after adding a form, login, payment or tracking script |
+| 6 | New site | Type `/deploy` to check it, preview it, then launch. It runs the safety audit too |
+| 7 | Either | Type `/save-to-studio` to keep a new reference, term, library or lesson |
 
 Each site reads the references and glossaries straight from this folder, so new ones show up in every site. Keep the studio and your sites side by side in one folder, and do not rename the studio. The references chosen for a site are also saved inside it.
 
@@ -35,7 +36,7 @@ Skills are copied. Existing sites keep the ones they started with, and changes h
 | Library | `/library` | Picks the right component or animation. The official [shadcn skill](https://ui.shadcn.com/docs/skills) (MIT) installs it. |
 | Deploy | `/deploy` | Checks speed, SEO and GEO, and safety, then previews and launches. |
 
-`/save-to-studio` and `/new-site` support these three.
+`/save-to-studio`, `/new-site` and `/safety-audit` support these three. The audit lowers risk. It does not replace a lawyer.
 
 Claude also uses them on its own when the task fits.
 

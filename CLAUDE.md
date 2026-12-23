@@ -10,6 +10,8 @@ Read only the file the task needs.
 - `docs/glossary-visual-styles.md`: how things look
 - `docs/glossary-seo.md`: how people find the site
 - `docs/glossary-code.md`: what the code words mean
+- `docs/glossary-legal.md`: how to stay out of legal trouble
+- `docs/glossary-security.md`: how to avoid being hacked
 - `docs/business/`: blank pricing, proposal and contract templates
 - `references/sites.md` and `references/images/`: sites Zach likes, and why
 - `playground/`: Next.js, React, TypeScript, Tailwind CSS and shadcn/ui (Base UI)
@@ -22,7 +24,8 @@ Read only the file the task needs.
 | Start | `new-site` | Makes a separate repo with the stack and skills set up |
 | Brand Kit | `brand-kit`, then `impeccable` | Collects the real brand, then designs from it |
 | Library | `library`, then `shadcn` | Picks the piece, then installs it correctly |
-| Deploy | `deploy` | Makes it fast, findable, safe and live |
+| Safety | `safety-audit` | Finds legal and security problems, fixes what it can |
+| Deploy | `deploy` | Makes it fast, findable and live, after the safety audit |
 
 ## Commands
 
