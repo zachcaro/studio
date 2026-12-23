@@ -18,6 +18,7 @@ Read only the file the task needs.
 
 | Job | Skill | What It Does |
 |---|---|---|
+| Start | `new-site` | Makes a separate repo with the stack and skills set up |
 | Brand Kit | `brand-kit`, then `impeccable` | Collects the real brand, then designs from it |
 | Library | `library`, then `shadcn` | Picks the piece, then installs it correctly |
 | Deploy | `deploy` | Makes it fast, findable, safe and live |
@@ -40,7 +41,7 @@ Run these from `playground/`: `npm install`, `npm run dev`, `npm run build`, `np
 ## Design
 
 - `impeccable` is the only design skill. Do not add others.
-- `brand-kit` and `/impeccable init` are for client repos, not this one.
+- Never build a real site here. Use `new-site`, then run `brand-kit` and `/impeccable init` in the new repo.
 - No invented reviews, stats, prices or claims. Use clear placeholders.
 
 ## Working With Zach

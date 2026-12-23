@@ -6,13 +6,13 @@ argument-hint: "[business name or website]"
 
 # Brand Kit
 
-The brand kit is the facts about one business. Impeccable is the designer that uses them. Work in that business's own repo, never in `studio`.
+The brand kit is the facts about one business. Impeccable is the designer that uses them. Work in that business's own repo. If this is `studio`, run `/new-site` first.
 
 ## 1. Collect
 
 Look at the current website, logo files and photos before asking anything. Then ask for what is missing, three questions at most at a time.
 
-Save files in `brand/`: `logo/`, `photos/`, and `brand.md` with this shape:
+If `brand/brand.md` exists, start from it. Save files in `brand/`: `logo/`, `photos/`, and `brand.md` with this shape:
 
 ```markdown
 # [Business]

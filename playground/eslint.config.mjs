@@ -18,6 +18,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Claude's skills are not part of the site.
+    ".claude/**",
   ]),
 ]);
 
