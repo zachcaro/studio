@@ -2,7 +2,7 @@
 
 What the site is **built with**, so you can follow what Claude says and ask for the right thing.
 
-**To add a term:** paste a word you did not understand into the last table and ask Claude to fill it in.
+**To add a term:** type `/save-to-studio` and the word. It goes in the table it fits, A–Z, or gets a new heading and table if none fits.
 
 ## The Stack
 
@@ -46,9 +46,3 @@ What the site is **built with**, so you can follow what Claude says and ask for 
 | Pull Request | A request to merge a branch, with a review step. | "Open a pull request and summarize the changes." |
 | Push | Send commits to GitHub. | "Push this to main." |
 | Repository (Repo) | A project folder with its full history. | "Create a private repo for this client." |
-
-## My Terms
-
-| Term | Plain Meaning | How To Say It To Claude |
-|---|---|---|
-| | | |

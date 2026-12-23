@@ -1,11 +1,14 @@
 # Sites I Like
 
-Real sites to point Claude at. Two or three good ones beat twenty.
+A running collection. Add as many as you like, in any style. Each site you build picks only two or three.
 
-Save screenshots in `references/images/` as `site-name-part.png`, such as `pebble-beach-hero.png`. Borrow the idea, not the design, text or photos.
+**To add one:** type `/save-to-studio` with a link or screenshot, and say what you like about it.
 
-**Prompt to use:** "Look at [site] in `references/sites.md`. Use its [one specific thing] for [my page]. Do not copy the rest."
+**To use one:** "Use the [thing in Borrow] from [site] on [my page]. Do not copy the rest."
 
-| Site | What Works | Use It For |
-|---|---|---|
-| | | |
+**To find one:** "Which of my references would suit a quiet, historic golf club?"
+
+Style names come from `docs/glossary-visual-styles.md`. Screenshots go in `references/images/` as `site-name-part.png`. Borrow the idea, never the text, photos or whole design.
+
+| Site | Style | Borrow | Use It For | Skip | Image |
+|---|---|---|---|---|---|

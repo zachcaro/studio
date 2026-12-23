@@ -6,7 +6,7 @@ How a site **looks**. For how it behaves, see `glossary-ui-ux.md`.
 
 > "Use an ink wash style for the hero image and section dividers only. Keep text, forms and buttons plain and easy to read."
 
-**To add a term:** copy the last row, keep the table A–Z, and describe what you see: shapes, color, texture, type.
+**To add a term:** type `/save-to-studio` and the word. It goes in the table it fits, A–Z, or gets a new heading and table if none fits.
 
 ## Ink, Paint and Print
 
@@ -74,9 +74,3 @@ How a site **looks**. For how it behaves, see `glossary-ui-ux.md`.
 | Saturation | How strong a color is. | "Lower the saturation of the green so photos stand out." |
 | Serif and Sans-Serif | Letters with small feet, and letters without. | "Use a serif for headings and a sans-serif for the interface." |
 | Texture | A surface you can almost feel. | "Add paper texture to the background, barely visible." |
-
-## My Terms
-
-| Style | What It Looks Like | How To Say It To Claude |
-|---|---|---|
-| | | |

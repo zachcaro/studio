@@ -67,4 +67,14 @@ for (const file of ["CLAUDE.md", "README.md", "src/lib/site.ts"]) {
   writeFileSync(target, readFileSync(target, "utf8").replaceAll("{{SITE_NAME}}", title))
 }
 
+// Lets Claude open the studio's references and glossaries from the new site
+const studioPath = `../${path.basename(studio)}`
+const claudeFile = path.join(site, "CLAUDE.md")
+writeFileSync(claudeFile, readFileSync(claudeFile, "utf8").replaceAll("{{STUDIO_PATH}}", studioPath))
+const settingsFile = path.join(site, ".claude/settings.json")
+const settings = existsSync(settingsFile) ? JSON.parse(readFileSync(settingsFile, "utf8")) : {}
+settings.permissions ??= {}
+settings.permissions.additionalDirectories = [...new Set([...(settings.permissions.additionalDirectories ?? []), studioPath])]
+writeFileSync(settingsFile, `${JSON.stringify(settings, null, 2)}\n`)
+
 console.log(`Created ${site}`)

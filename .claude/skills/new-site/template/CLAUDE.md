@@ -10,11 +10,22 @@ A website built with Next.js, React, TypeScript, Tailwind CSS and shadcn/ui (Bas
 
 Until `DESIGN.md` exists, the current look is an unstyled placeholder, not the client's brand. Treat the design as new work. Do not preserve or document the default font, grays or layout.
 
+## Zach's Studio
+
+`{{STUDIO_PATH}}` holds Zach's references and glossaries, shared by all his sites. Open only the file you need:
+
+- `references/sites.md` and `references/images/`: sites he likes, by style and use
+- `docs/glossary-visual-styles.md`, `docs/glossary-ui-ux.md`, `docs/glossary-seo.md`, `docs/glossary-code.md`: what he means by a term. Check when he uses a style name or a word that could mean two things.
+
+The two or three references chosen for this site are in `brand/brand.md`, with screenshots in `brand/references/`. Follow those; do not blend in the rest of the collection. If the studio folder is missing, work from `brand/`.
+
 ## Order of Work
 
 1. `brand-kit`: collect the brand, set the direction, build one screen at a time with `impeccable`
 2. `library`: when a page needs a component or motion. `shadcn` installs it.
 3. `deploy`: before anything goes live
+
+Use `save-to-studio` when Zach finds a reference or term worth keeping.
 
 ## Rules
 

@@ -30,7 +30,7 @@ Logo files, exact colors, fonts, and what must not change.
 Three words, one sentence that sounds like them, one that does not.
 
 ## References
-Two or three sites, and the one thing to borrow from each.
+Two or three sites: link, style, the one thing to borrow, and what to skip.
 
 ## Missing
 What the client still owes.
@@ -43,8 +43,9 @@ What the client still owes.
 ## 2. Set the Direction
 
 1. Run `/impeccable init`. It writes `PRODUCT.md`: the business, its customers and the facts.
-2. Propose one visual direction in three sentences, based on something true about the place. Get a yes before building.
-3. Put colors, fonts and radius in the site's `globals.css` as shadcn tokens. Set text and background pairs together and check contrast (4.5:1 for body text).
+2. Look at the chosen references and their screenshots in `brand/references/`. If none are chosen, suggest two or three from the studio's `references/sites.md`. Give each one job, such as type from one and photo layout from another, so styles do not get mixed.
+3. Propose one visual direction in three sentences, based on something true about the place. Get a yes before building.
+4. Put colors, fonts and radius in the site's `globals.css` as shadcn tokens. Set text and background pairs together and check contrast (4.5:1 for body text).
 
 ## 3. Build Screen by Screen
 

@@ -18,6 +18,7 @@ Read only the file the task needs.
 
 | Job | Skill | What It Does |
 |---|---|---|
+| Save | `save-to-studio` | Files a reference, term, library or lesson in the right place |
 | Start | `new-site` | Makes a separate repo with the stack and skills set up |
 | Brand Kit | `brand-kit`, then `impeccable` | Collects the real brand, then designs from it |
 | Library | `library`, then `shadcn` | Picks the piece, then installs it correctly |
@@ -48,5 +49,5 @@ Run these from `playground/`: `npm install`, `npm run dev`, `npm run build`, `np
 
 - He is new to React. Explain in plain words and name the correct term.
 - Recommend one option and say so if he is wrong or going off track. End with one next step.
-- When he describes something without knowing the word, give him the term and offer to add it to the right glossary. Keep tables A–Z.
+- When he describes something without knowing the word, give him the term and offer to save it with `save-to-studio`.
 - Never commit secrets, client details or signed documents.

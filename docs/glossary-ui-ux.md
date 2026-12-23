@@ -4,7 +4,7 @@ How a site **interacts and feels**: layout, spacing, states, and motion. For how
 
 UI (user interface) is what people see and touch. UX (user experience) is how easy and pleasant it is to get something done.
 
-**To add a term:** copy the last row, keep the table A–Z, and write the last column as something you would actually type to Claude.
+**To add a term:** type `/save-to-studio` and the word. It goes in the table it fits, A–Z, or gets a new heading and table if none fits.
 
 ## Layout and Spacing
 
@@ -82,9 +82,3 @@ UI (user interface) is what people see and touch. UX (user experience) is how ea
 | Alt Text | A written description of an image. | "Write alt text that says what the photo shows. Leave it empty if decorative." |
 | Contrast Ratio | How much text stands out from its background. | "Keep body text at 4.5:1 contrast or better." |
 | Semantic HTML | Using the right tag for the job, such as a real button. | "Use semantic HTML: buttons for actions, links for pages." |
-
-## My Terms
-
-| Term | Plain Meaning | How To Say It To Claude |
-|---|---|---|
-| | | |

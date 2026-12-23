@@ -4,7 +4,7 @@ How people **find** a site through Google, Maps and AI answers.
 
 SEO (search engine optimization) means making pages that search engines can read and that answer what people look for.
 
-**To add a term:** copy the last row and keep the table A–Z.
+**To add a term:** type `/save-to-studio` and the word. It goes in the table it fits, A–Z, or gets a new heading and table if none fits.
 
 ## Local Businesses (Start Here)
 
@@ -60,9 +60,3 @@ SEO (search engine optimization) means making pages that search engines can read
 | Semantic Triple | A fact as subject, relationship, object: "Oak Hill Golf Club is in Knoxville." | "State the key facts as simple subject-verb-object sentences." A clear-writing habit. Google says you do not need to [rewrite content for AI](https://developers.google.com/search/docs/appearance/ai-features). |
 
 See the `deploy` skill for the launch checklist.
-
-## My Terms
-
-| Term | Plain Meaning | How To Say It To Claude |
-|---|---|---|
-| | | |
