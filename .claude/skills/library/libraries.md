@@ -1,6 +1,6 @@
 # Library Catalog
 
-Every library you saved, ranked within its category. This is a list to shop from, not installed code. Check the license before using one on a client site.
+Every library you saved, ranked within its category. This is a list to shop from, not installed code. Add new finds here. Check the license before using one on a client site.
 
 **Verdicts:** Pick = use this first. Backup = use if the pick does not fit. Later = good, but not needed yet. Skip for now = not worth the time today.
 
@@ -119,7 +119,6 @@ Every library you saved, ranked within its category. This is a list to shop from
 | Other apps | [Beautiful.ai](https://www.beautiful.ai/) | Skip for now | Not a component library |
 | Other apps | [Manus](https://manus.im/) | Skip for now | Not a component library |
 | Other apps | [Wegic](https://wegic.ai/) | Skip for now | Not a component library |
-| Page sections | [Tailark](https://tailark.com/) | Pick | Yes, @tailark-oss (tested) |
 | Page sections | [Facade UI](https://facadeui.com/) | Pick | Yes, @facadeui (tested) |
 | Page sections | [ForgeUI](https://forgeui.in/) | Backup | Yes, @forgeui (tested) |
 | Page sections | [Calm UI](https://calmui.dev) | Backup | Yes, @calmui (tested) |
@@ -129,6 +128,7 @@ Every library you saved, ranked within its category. This is a list to shop from
 | Page sections | [Watermelon UI](https://ui.watermelon.sh) | Backup | Yes, @watermelon |
 | Page sections | [Deliver Website UI](https://ui.deliverwebsite.com) | Backup | Yes, @deliverwebsite |
 | Page sections | [Landingfolio](https://www.landingfolio.com/) | Backup | None found |
+| Page sections | [Tailark](https://tailark.com/) | Later | Yes, @tailark; the section I tried needs a paid plan |
 | Product tours | [Driver.js](https://driverjs.com/) | Later | None found |
 | Prompt libraries | [GetLayers](https://www.getlayers.ai/) | Backup | Not a component library |
 | Prompt libraries | [Jiro](https://jiro.build/) | Backup | Not a component library |

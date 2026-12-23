@@ -12,8 +12,15 @@ Read only the file the task needs.
 - `docs/glossary-code.md`: what the code words mean
 - `docs/business/`: blank pricing, proposal and contract templates
 - `references/sites.md` and `references/images/`: sites Zach likes, and why
-- `references/libraries.md`: ranked component libraries
 - `playground/`: Next.js, React, TypeScript, Tailwind CSS and shadcn/ui (Base UI)
+
+## Skills
+
+| Job | Skill | What It Does |
+|---|---|---|
+| Brand Kit | `brand-kit`, then `impeccable` | Collects the real brand, then designs from it |
+| Library | `library`, then `shadcn` | Picks the piece, then installs it correctly |
+| Deploy | `deploy` | Makes it fast, findable, safe and live |
 
 ## Commands
 
@@ -24,7 +31,7 @@ Run these from `playground/`: `npm install`, `npm run dev`, `npm run build`, `np
 - Read `playground/AGENTS.md` before writing Next.js code.
 - Edit styles where they are defined. Never use `!important` or stack override CSS.
 - Colors, fonts and radius live only in `playground/src/app/globals.css`. Use tokens such as `bg-primary`, not hex values.
-- Use an installed shadcn component before writing or installing another. One library per job.
+- Use an installed shadcn component before writing or installing another. One library per job. Run `shadcn` commands from `playground/`.
 - These are Base UI components: use `render={<Button />}`, not `asChild`.
 - Try new things in `playground/src/app/scratch/page.tsx`.
 - Matching parts look and behave the same everywhere. Headings, buttons and labels use title case.
@@ -32,8 +39,8 @@ Run these from `playground/`: `npm install`, `npm run dev`, `npm run build`, `np
 
 ## Design
 
-- Use the `impeccable` skill for design work. Do not add other design skills.
-- Save `/impeccable init` for client repos. It writes that client's `PRODUCT.md` and `DESIGN.md`.
+- `impeccable` is the only design skill. Do not add others.
+- `brand-kit` and `/impeccable init` are for client repos, not this one.
 - No invented reviews, stats, prices or claims. Use clear placeholders.
 
 ## Working With Zach

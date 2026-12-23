@@ -54,9 +54,12 @@ SEO (search engine optimization) means making pages that search engines can read
 |---|---|---|
 | AEO and GEO | Answer (or generative) engine optimization: showing up in AI answers. Google says this is [still SEO](https://developers.google.com/search/docs/appearance/ai-features). | "Focus on clear, original pages. Do not add special AI-only tricks." |
 | Entity | A specific thing a search engine can recognize: a person, place or business. | "Make it obvious which business this is and where." |
+| LLMs.txt | A text file some people add for AI tools. [Google Search ignores it](https://developers.google.com/search/docs/appearance/ai-features). | "Skip llms.txt unless a specific tool we care about uses it." |
 | Query Fan-Out | AI search splitting one question into several related searches. Making a page for every variation to game rankings [breaks Google's spam policy](https://developers.google.com/search/docs/appearance/ai-features). | "List the follow-up questions a visitor would have, then answer them on this one page." |
-| RAG (Retrieval-Augmented Generation) | The AI looks up pages first, then writes from them. | "Write facts in plain sentences that make sense when quoted alone." |
-| Semantic Triple | A fact as subject, relationship, object: "Oak Hill Golf Club is in Knoxville." | "State the key facts as simple subject-verb-object sentences." A clear-writing habit, not a proven ranking trick. |
+| RAG (Retrieval-Augmented Generation) | The AI looks up pages first, then writes from them. | "Make sure the key facts are real text on the page, not only in images." |
+| Semantic Triple | A fact as subject, relationship, object: "Oak Hill Golf Club is in Knoxville." | "State the key facts as simple subject-verb-object sentences." A clear-writing habit. Google says you do not need to [rewrite content for AI](https://developers.google.com/search/docs/appearance/ai-features). |
+
+See the `deploy` skill for the launch checklist.
 
 ## My Terms
 
