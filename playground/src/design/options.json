@@ -1,0 +1,30 @@
+{
+  "navigation": {
+    "label": "Navigation",
+    "choices": {
+      "split": "Name Left, Links Right",
+      "centered": "Centered",
+      "side": "Side Panel"
+    },
+    "value": "split"
+  },
+  "priceTable": {
+    "label": "Price Table",
+    "choices": {
+      "full": "All Columns",
+      "simple": "Name and Price",
+      "cards": "Cards"
+    },
+    "value": "full"
+  },
+  "viewAs": {
+    "label": "View As",
+    "choices": {
+      "visitor": "Visitor",
+      "staff": "Staff",
+      "admin": "Admin"
+    },
+    "value": "visitor",
+    "preview": true
+  }
+}

@@ -71,7 +71,7 @@ function Group({ title, note, children }: { title: string; note: string; childre
   return (
     <section aria-label={title} className="grid gap-6 border-t py-10 md:grid-cols-[14rem_1fr]">
       <div>
-        <h2 className="text-xl font-semibold">{title}</h2>
+        <h2 className="heading-2">{title}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{note}</p>
       </div>
       <div className="grid min-w-0 gap-8">{children}</div>

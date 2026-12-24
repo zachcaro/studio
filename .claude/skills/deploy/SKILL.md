@@ -39,14 +39,13 @@ Run `safety-audit` for both legal and security. Do not launch with a High risk o
 
 ## 4. Check
 
-Start the finished build with `npm run build` and `npm start`, then in another terminal:
-
 ```bash
-node .claude/skills/deploy/scripts/check-site.mjs http://localhost:3000
-npx lighthouse http://localhost:3000 --view
+npm run check -- --launch
 ```
 
-Adjust the script path if the site is in a subfolder. Fix every FAIL and explain any WARN you leave. Lighthouse is a lab test: it cannot measure INP, and its score moves between runs. Test keyboard use, a 375px screen and every form by hand.
+It runs lint, build, SEO, GEO, links, security, privacy and package checks. In launch mode it also fails on undecided design options and example text. Fix every FAIL and explain any WARN you leave.
+
+Then run `/impeccable audit` for accessibility. For speed, run `npm run build` and `npm start`, and in another terminal `npx lighthouse http://localhost:3000 --view`. Lighthouse is a lab test: it cannot measure INP, and its score moves between runs. Test keyboard use, a 375px screen and every form by hand.
 
 ## 5. Preview, Then Launch
 
@@ -55,7 +54,7 @@ Default host: Vercel. Its free plan is for personal, non-commercial use, so clie
 1. Connect the repo and deploy a preview. Vercel hides previews from search, so a `noindex` FAIL is expected there but not on the live site.
 2. Get approval on the preview link.
 3. The client owns the domain. Ask before changing DNS, and never touch email (MX) records.
-4. Launch, then run this check and the `safety-audit` checker again on the live address.
+4. Launch, then check the live address: `node .claude/skills/deploy/scripts/check-site.mjs [address]` and `node .claude/skills/safety-audit/scripts/check-safety.mjs [address]`.
 5. Set up Search Console, submit the sitemap, and add the site to the Google Business Profile.
 6. Record how to undo it: the last good deployment and any DNS changes.
 

@@ -29,7 +29,7 @@ What the site is **built with**, so you can follow what Claude says and ask for 
 | Registry | A place shadcn can install components from. | "Install this from its registry and tell me what files it adds." |
 | Server Component | A piece built before it reaches the browser. The Next.js default. | "Keep this a server component." |
 | State | What a component remembers, such as open or closed. | "Keep the menu's open state in the header." |
-| Token | A named design value, such as `--primary`. Change it once and it changes everywhere. | "Change the primary color token in globals.css." |
+| Token (Design Token) | A named design value, such as `--primary`. Change it once and it changes everywhere. | "Change the primary color token in globals.css." |
 | Variant | A built-in version of a component. | "Add a large variant to the button instead of a one-off style." |
 
 ## Running and Publishing

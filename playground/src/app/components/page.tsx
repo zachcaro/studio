@@ -13,15 +13,15 @@ export default function ComponentsPage() {
     .sort()
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-      <h1 className="text-3xl font-semibold tracking-tight">Components</h1>
+    <div className="mx-auto max-w-page px-gutter py-12">
+      <h1 className="heading-1">Components</h1>
       <p className="mt-2 max-w-xl text-muted-foreground">
         The shadcn parts you will use most, grouped by job. Click them, tab through
         them, and change them.
       </p>
       <Demos />
       <section aria-labelledby="installed" className="border-t py-10">
-        <h2 id="installed" className="text-xl font-semibold">
+        <h2 id="installed" className="heading-2">
           Everything Installed
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">

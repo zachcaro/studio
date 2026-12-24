@@ -45,13 +45,13 @@ What the client still owes.
 1. Run `/impeccable init`. It writes `PRODUCT.md`: the business, its customers and the facts.
 2. Look at the chosen references and their screenshots in `brand/references/`. If none are chosen, suggest two or three from the studio's `references/sites.md`. Give each one job, such as type from one and photo layout from another, so styles do not get mixed.
 3. Propose one visual direction in three sentences, based on something true about the place. Get a yes before building.
-4. Put colors, fonts and radius in the site's `globals.css` as shadcn tokens. Set text and background pairs together and check contrast (4.5:1 for body text).
+4. Put colors, sizes, spacing and radius in the site's `globals.css`, and fonts in `src/design/fonts.ts`. Zach can then tune them in the Design Studio (Alt + D). Set text and background pairs together and check contrast (4.5:1 for body text).
 
 ## 3. Build Screen by Screen
 
 1. List the screens and the job of each one.
-2. Build the home page first with Impeccable, at phone width and then desktop.
-3. Get approval, then run `/impeccable document`. It writes `DESIGN.md` from what was really built.
+2. Build the home page first with Impeccable, at phone width and then desktop. If a big layout choice is open, build two versions as a design option (`design-studio`) and let Zach compare.
+3. Get approval, delete the losing versions, then run `/impeccable document`. It writes `DESIGN.md` from what was really built.
 4. Build one screen at a time from `DESIGN.md`. Run `/impeccable critique` on each and fix the biggest problems before starting the next.
 
 ## Avoid the AI Look

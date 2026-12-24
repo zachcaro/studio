@@ -6,7 +6,7 @@ argument-hint: "[site name]"
 
 # New Site
 
-Run this in `studio`. The new site is a separate repo next to it, so client work never mixes with the studio.
+Run this in `studio`. The new site is a separate repo in the `projects` folder next to it, so client work never mixes with the studio.
 
 ## 1. Agree on the Basics
 
@@ -26,7 +26,7 @@ From the studio root:
 node .claude/skills/new-site/scripts/new-site.mjs oak-hill-golf
 ```
 
-It creates `../oak-hill-golf` and refuses to touch a folder that already exists. If this session cannot write outside the studio, say so and ask Zach to open Claude Code on his own computer.
+It creates `../projects/oak-hill-golf`, with the Design Studio and every check built in, and refuses to touch a folder that already exists. If this session cannot write outside the studio, say so and ask Zach to open Claude Code on his own computer.
 
 Then, inside the new folder:
 
@@ -38,3 +38,13 @@ Then, inside the new folder:
 ## 3. Hand Off
 
 Give Zach the folder path and repo link, then this next step: open the new folder in Claude Code, accept the trust prompt (it lets the site read the studio), and type `/brand-kit`. Do not start designing from the studio.
+
+## Update an Older Site
+
+Skills and the Design Studio are copied, so older sites do not change by themselves. When Zach asks to update one:
+
+```bash
+node .claude/skills/new-site/scripts/new-site.mjs oak-hill-golf --update
+```
+
+It stops if the site has uncommitted work, and leaves the site's own colors, fonts, controls and options alone. Then run `npm run check` in the site, show Zach what changed, and commit.

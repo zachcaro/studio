@@ -23,24 +23,27 @@ Read only the file the task needs.
 | Save | `save-to-studio` | Files a reference, term, library or lesson in the right place |
 | Start | `new-site` | Makes a separate repo with the stack and skills set up |
 | Brand Kit | `brand-kit`, then `impeccable` | Collects the real brand, then designs from it |
+| Design | `design-studio` | Compares layouts and tunes the look in a live panel |
 | Library | `library`, then `shadcn` | Picks the piece, then installs it correctly |
 | Safety | `safety-audit` | Finds legal and security problems, fixes what it can |
+| Verify | `verify` | Runs every automatic check before a commit |
 | Deploy | `deploy` | Makes it fast, findable and live, after the safety audit |
 
 ## Commands
 
-Run these from `playground/`: `npm install`, `npm run dev`, `npm run build`, `npm run lint`.
+Run these from `playground/`: `npm install`, `npm run dev`, `npm run build`, `npm run check`.
 
 ## Code Rules
 
 - Read `playground/AGENTS.md` before writing Next.js code.
 - Edit styles where they are defined. Never use `!important` or stack override CSS.
-- Colors, fonts and radius live only in `playground/src/app/globals.css`. Use tokens such as `bg-primary`, not hex values.
+- Colors, sizes, spacing and radius live only in `playground/src/app/globals.css`, and fonts in `playground/src/design/fonts.ts`. Use tokens such as `bg-primary`, `heading-1` and `py-section`, not hex values or `text-4xl`.
+- `playground/src/design/` and `route.dev.ts` are copied into every new site. A change there changes all future sites, so test it.
 - Use an installed shadcn component before writing or installing another. One library per job. Run `shadcn` commands from `playground/`.
 - These are Base UI components: use `render={<Button />}`, not `asChild`.
 - Try new things in `playground/src/app/scratch/page.tsx`.
 - Matching parts look and behave the same everywhere. Headings, buttons and labels use title case.
-- Before saying it is done, run the build and check 375px and 1280px widths.
+- Before saying it is done, run `npm run check` and look at 375px and 1280px widths.
 
 ## Design
 

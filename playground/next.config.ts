@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Files ending in .dev.ts exist only while you work. The live site never gets them.
+  pageExtensions: process.env.NODE_ENV === "development" ? ["dev.ts", "tsx", "ts"] : ["tsx", "ts"],
   cacheComponents: true,
   partialPrefetching: true,
   headers: async () => [

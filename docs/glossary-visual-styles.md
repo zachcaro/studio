@@ -70,6 +70,7 @@ How a site **looks**. For how it behaves, see `glossary-ui-ux.md`.
 |---|---|---|
 | Art Direction | The overall visual idea that decides everything else. | "Write the art direction in three sentences before you code." |
 | Motif | A shape or idea that repeats. | "Repeat the pointed arch as the motif in frames and dividers." |
+| OKLCH | How shadcn and Tailwind write colors: lightness, strength (chroma) and hue. | "Keep the same hue and chroma, and lower the lightness for hover." |
 | Palette | The set of colors. | "Limit the palette to two neutrals and one accent." |
 | Saturation | How strong a color is. | "Lower the saturation of the green so photos stand out." |
 | Serif and Sans-Serif | Letters with small feet, and letters without. | "Use a serif for headings and a sans-serif for the interface." |

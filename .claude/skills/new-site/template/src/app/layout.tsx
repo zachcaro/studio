@@ -1,12 +1,10 @@
 import type { Metadata } from "next"
-import { Geist } from "next/font/google"
 
+import { DesignStudio } from "@/design/design-studio"
+import { fontVariables } from "@/design/fonts"
 import { site } from "@/lib/site"
 
 import "./globals.css"
-
-// Placeholder font. The brand kit step replaces it.
-const sans = Geist({ variable: "--font-sans", subsets: ["latin"] })
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -16,9 +14,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} antialiased`}>
+    <html lang="en" className={`${fontVariables} antialiased`}>
       <body className="min-h-dvh font-sans">
         <main>{children}</main>
+        <DesignStudio />
       </body>
     </html>
   )
