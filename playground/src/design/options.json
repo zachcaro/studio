@@ -1,4 +1,12 @@
 {
+  "chartStyle": {
+    "label": "Chart Style",
+    "choices": {
+      "shadcn": "shadcn",
+      "evil": "Evil Charts"
+    },
+    "value": "shadcn"
+  },
   "navigation": {
     "label": "Navigation",
     "choices": {

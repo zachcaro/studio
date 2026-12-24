@@ -7,8 +7,9 @@ import { useDesign } from "@/design/use-design"
 import { cn } from "@/lib/utils"
 
 const links = [
-  { href: "/", label: "Sample Page" },
+  { href: "/", label: "Sample" },
   { href: "/components", label: "Components" },
+  { href: "/extras", label: "Extras" },
   { href: "/scratch", label: "Scratch" },
 ]
 
@@ -37,7 +38,7 @@ export function SiteHeader() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-md px-3 py-2 text-sm font-medium outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "rounded-md px-3 py-2 text-sm font-medium outline-none hover:bg-muted focus-visible:ring-(length:--focus-width) focus-visible:ring-ring/50",
                   active ? "text-foreground" : "text-muted-foreground"
                 )}
               >

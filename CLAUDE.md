@@ -8,6 +8,7 @@ Read only the file the task needs.
 
 - `docs/glossary-ui-ux.md`: how things interact and feel
 - `docs/glossary-visual-styles.md`: how things look
+- `docs/glossary-accessibility.md`: how everyone can use it
 - `docs/glossary-seo.md`: how people find the site
 - `docs/glossary-code.md`: what the code words mean
 - `docs/glossary-legal.md`: how to stay out of legal trouble

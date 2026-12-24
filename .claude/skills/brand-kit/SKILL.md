@@ -12,7 +12,7 @@ The brand kit is the facts about one business. Impeccable is the designer that u
 
 Look at the current website, logo files and photos before asking anything. Then ask for what is missing, three questions at most at a time.
 
-If `brand/brand.md` exists, start from it. Save files in `brand/`: `logo/`, `photos/`, and `brand.md` with this shape:
+If `brand/brand.md` exists, start from it. Save files in `brand/`: `logo/`, `photos/`, `references/` (the mood board: screenshots plus `notes.md`), and `brand.md` with this shape:
 
 ```markdown
 # [Business]
@@ -30,7 +30,7 @@ Logo files, exact colors, fonts, and what must not change.
 Three words, one sentence that sounds like them, one that does not.
 
 ## References
-Two or three sites: link, style, the one thing to borrow, and what to skip.
+The two or three that matter most from `references/notes.md`, and the one job each has.
 
 ## Missing
 What the client still owes.
@@ -43,7 +43,7 @@ What the client still owes.
 ## 2. Set the Direction
 
 1. Run `/impeccable init`. It writes `PRODUCT.md`: the business, its customers and the facts.
-2. Look at the chosen references and their screenshots in `brand/references/`. If none are chosen, suggest two or three from the studio's `references/sites.md`. Give each one job, such as type from one and photo layout from another, so styles do not get mixed.
+2. Read `brand/references/notes.md` and look at every screenshot next to it. Follow the notes: "Like" says what to borrow, "Skip" says what to leave. If Zach drops in images without notes, ask what he likes about each and write it down. If none are chosen, suggest two or three from the studio's `references/sites.md`. Give each one job, such as type from one and photo layout from another, so styles do not get mixed.
 3. Propose one visual direction in three sentences, based on something true about the place. Get a yes before building.
 4. Put colors, sizes, spacing and radius in the site's `globals.css`, and fonts in `src/design/fonts.ts`. Zach can then tune them in the Design Studio (Alt + D). Set text and background pairs together and check contrast (4.5:1 for body text).
 

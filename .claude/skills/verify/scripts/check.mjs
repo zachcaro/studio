@@ -4,7 +4,7 @@
 //   npm run check -- --launch before going live, when unfinished choices also fail
 // The studio's playground adds --code-only, because it is never published.
 import { spawn, spawnSync } from "node:child_process"
-import { existsSync, readdirSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { createServer } from "node:net"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -48,6 +48,15 @@ for (const [id, option] of codeOnly ? [] : Object.entries(JSON.parse(read("src/d
 }
 if (/https:\/\/example\.com/.test(read("src/lib/site.ts"))) rules.push([unfinished, "src/lib/site.ts still has the example address"])
 if (/Replace this with/.test(read("src/lib/site.ts"))) rules.push([unfinished, "src/lib/site.ts still has the example description"])
+// When a file last changed: its commit, or its save time if it has changed since
+const changed = (file) => {
+  const git = (...args) => spawnSync("git", [...args, "--", file], { encoding: "utf8" })
+  const saved = Number(git("log", "-1", "--format=%ct").stdout)
+  return saved && !git("status", "--porcelain").stdout.trim() ? saved : statSync(file).mtimeMs / 1000
+}
+if (existsSync("DESIGN.md") && ["src/app/globals.css", "src/design/fonts.ts"].some((file) => existsSync(file) && changed(file) > changed("DESIGN.md") + 60)) {
+  rules.push(["WARN", "DESIGN.md is older than the colors or fonts. Run /impeccable document to refresh it"])
+}
 report("House rules", !rules.some(([level]) => level === "FAIL"), rules.map((rule) => rule.join("  ")).join("\n"))
 
 // 2. The code

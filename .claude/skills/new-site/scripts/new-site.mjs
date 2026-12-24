@@ -50,9 +50,13 @@ if (process.argv.includes("--update")) {
     process.exit(1)
   }
   copySkills()
-  // The site keeps its own colors, fonts, controls, options and looks.
-  for (const file of ["design-studio.tsx", "studio", "use-design.ts"]) copy(`src/design/${file}`)
-  copy("src/app/api/design-studio/route.dev.ts")
+  // The site keeps its own colors, fonts, components, controls, options and looks.
+  // The newest panel needs controls that sites made before December 24, 2026 do not have.
+  const current = readFileSync(path.join(site, "src/design/tokens.ts"), "utf8").includes("componentGroups")
+  if (current) {
+    for (const file of ["design-studio.tsx", "studio", "use-design.ts"]) copy(`src/design/${file}`)
+    copy("src/app/api/design-studio/route.dev.ts")
+  } else console.log("Kept this site's older Design Studio, because the newest one needs the newest components. Everything else was updated.")
   const pkg = readJson(path.join(site, "package.json"))
   pkg.scripts = { ...pkg.scripts, check }
   writeJson(path.join(site, "package.json"), pkg)
@@ -67,14 +71,16 @@ if (existsSync(site)) {
 
 mkdirSync(site, { recursive: true })
 
-// The tested setup, without the demo pages or the components this site may never use
+// The tested setup, without the playground's own pages and its extra libraries
 for (const file of [
   ".gitignore", ".nvmrc", "AGENTS.md", "components.json", "eslint.config.mjs", "next.config.ts", "tsconfig.json",
-  "src/app/favicon.ico", "src/app/globals.css", "src/lib/utils.ts",
-  // The Design Studio, and the components its panel is made of
+  "src/app/favicon.ico", "src/app/globals.css", "src/lib",
   "src/app/api/design-studio/route.dev.ts", "src/design",
-  "src/components/ui/button.tsx", "src/components/ui/input.tsx", "src/components/ui/select.tsx", "src/components/ui/slider.tsx",
+  // Every shadcn component, and the page that shows them while you work
+  "src/components/ui", "src/hooks",
+  "src/app/components/demos.tsx", "src/app/components/more-demos.tsx", "src/app/components/parts.tsx",
 ]) copy(file)
+copy("src/app/components/page.tsx", "src/app/components/page.dev.tsx")
 for (const file of ["looks.json", "options.json"]) writeJson(path.join(site, "src/design", file), {})
 cpSync(path.join(studio, ".gitattributes"), path.join(site, ".gitattributes"))
 
@@ -91,14 +97,12 @@ appendFileSync(path.join(site, ".gitignore"), `
 copySkills()
 cpSync(path.join(skill, "template"), site, { recursive: true })
 
-// Same versions as the playground, minus packages only its extra components need
+// Same versions as the playground, minus the packages behind its Extras page
 const pkg = readJson(path.join(playground, "package.json"))
-const keep = ["@base-ui/react", "class-variance-authority", "cn", "lucide-react", "next", "react", "react-dom", "shadcn", "tw-animate-css"]
-const lost = keep.filter((dep) => !pkg.dependencies[dep])
-if (lost.length) console.warn(`Not in the playground's package.json: ${lost.join(", ")}`)
+const extras = ["@types/geojson", "@xyflow/react", "maplibre-gl", "motion"]
 pkg.name = name
 pkg.scripts = { ...pkg.scripts, check }
-pkg.dependencies = Object.fromEntries(keep.filter((dep) => pkg.dependencies[dep]).map((dep) => [dep, pkg.dependencies[dep]]))
+for (const list of [pkg.dependencies, pkg.devDependencies]) for (const dep of extras) delete list[dep]
 writeJson(path.join(site, "package.json"), pkg)
 
 const title = name.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" ")

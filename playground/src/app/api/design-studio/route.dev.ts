@@ -26,7 +26,7 @@ function readBlock(css: string, block: keyof typeof blocks) {
 }
 
 const readFonts = (code: string) =>
-  Object.fromEntries([...code.matchAll(/export const (sans|heading) = (\w+)\(/g)].map(([, role, name]) => [role, name.replaceAll("_", " ")]))
+  Object.fromEntries([...code.matchAll(/export const (sans|heading|mono) = (\w+)\(/g)].map(([, role, name]) => [role, name.replaceAll("_", " ")]))
 
 export async function GET() {
   const [css, fonts, looks, options, pkg] = await Promise.all([

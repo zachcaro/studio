@@ -5,10 +5,10 @@ import { CrosshairIcon, MoonIcon, PaletteIcon, PanelLeftIcon, PanelRightIcon, Su
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
 
-import { colorGroups, fontNames, fontRoles, layoutGroups, tokens, typeGroups } from "../tokens"
+import { colorGroups, componentGroups, fontGroups, fontNames, fontRoles, layoutGroups, tokens, typeGroups } from "../tokens"
 import type { ColorToken, FontRole, Group, NumberToken, Token } from "../tokens"
 import { options } from "../use-design"
 import { contrast, fitsScreen, formatColor, parseColor, toHex, type Oklch } from "./color"
@@ -30,7 +30,15 @@ import {
   useStudio,
 } from "./store"
 
-const tabs = ["Colors", "Type", "Layout", "Options"] as const
+const tabs = ["Colors", "Type", "Layout", "Components", "Options"] as const
+// The panel keeps its own sizes, so a bold choice on the site never makes the controls hard to use.
+const steady = {
+  "--spacing": "0.25rem", "--radius": "0.625rem", "--text-sm": "0.875rem", "--text-xs": "0.75rem", "--line-width": "1px", "--focus-width": "3px",
+  "--button-radius": "0.625rem", "--field-radius": "0.625rem", "--menu-radius": "0.625rem", "--track-radius": "1rem",
+  "--button-scale": 1, "--button-pad": 1, "--button-weight": 500, "--field-scale": 1, "--icon-line": 2, "--weight-medium": 500,
+  letterSpacing: 0, fontWeight: 400,
+} as React.CSSProperties
+
 type Found = { label: string; names: string[] }
 
 export function Panel() {
@@ -101,7 +109,7 @@ export function Panel() {
 
   if (!open)
     return (
-      <Button data-design-studio className="fixed right-4 bottom-4 z-50 shadow-lg" onClick={() => setPanel(true)} title="Alt + D">
+      <Button data-design-studio className="fixed bottom-4 left-4 z-50 shadow-lg" onClick={() => setPanel(true)} title="Alt + D">
         <PaletteIcon /> Design Studio
       </Button>
     )
@@ -110,7 +118,8 @@ export function Panel() {
     <aside
       data-design-studio
       aria-label="Design Studio"
-      className={`fixed inset-y-2 z-50 flex w-80 max-w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-[min(var(--radius-xl),1rem)] border bg-popover text-sm text-popover-foreground shadow-xl ${side === "right" ? "right-2" : "left-2"}`}
+      style={steady}
+      className={`fixed inset-y-2 z-50 flex w-92 max-w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-xl border bg-popover text-sm text-popover-foreground shadow-xl ${side === "right" ? "right-2" : "left-2"}`}
     >
       <header className="flex shrink-0 items-center gap-1 border-b py-2 pr-2 pl-4">
         <strong className="mr-auto font-heading font-semibold">Design Studio</strong>
@@ -133,7 +142,7 @@ export function Panel() {
           <Button
             key={name}
             size="sm"
-            className="flex-1"
+            className="flex-auto px-2"
             variant={!found && tab === name ? "secondary" : "ghost"}
             aria-pressed={!found && tab === name}
             onClick={() => {
@@ -171,6 +180,12 @@ export function Panel() {
               </>
             )}
             {tab === "Layout" && <Groups groups={layoutGroups} />}
+            {tab === "Components" && (
+              <>
+                <p className="mt-4 text-muted-foreground">These multiply your Layout settings, so everything still moves together. A Corners value of 1 matches Border Radius.</p>
+                <Groups groups={componentGroups} />
+              </>
+            )}
             {tab === "Options" && <OptionsTab />}
           </>
         )}
@@ -198,9 +213,10 @@ export function Panel() {
 
 function Groups({ groups }: { groups: Group[] }) {
   return groups.map((group) => (
-    <section key={group.title} className="mt-5">
-      <h3 className="mb-2 font-medium">{group.title}</h3>
-      <div className="grid gap-3">
+    <section key={group.title} className="mt-6">
+      <h3 className="font-medium">{group.title}</h3>
+      {group.note && <p className="text-xs text-muted-foreground">{group.note}</p>}
+      <div className="mt-2 grid gap-3">
         {group.tokens.map((token) => (
           <Control key={token.name} token={token} />
         ))}
@@ -217,8 +233,8 @@ function FoundControls({ found }: { found: Found }) {
       <div className="grid gap-3">
         {found.names.map((name) => {
           const token = tokens.get(name)
-          const level = name.match(/^h([1-4])-/)?.[1]
-          return token && <Control key={name} token={level ? { ...token, label: `Heading ${level} ${token.label}` } : name.startsWith("text-") ? { ...token, label: `${name.startsWith("text-sm") ? "Small" : "Body"} Text ${token.label}` } : token} />
+          const group = [...typeGroups, ...componentGroups].find((item) => token && item.tokens.includes(token))
+          return token && <Control key={name} token={group ? { ...token, label: `${group.title}: ${token.label}` } : token} />
         })}
       </div>
       {!found.names.length && <p>Nothing here uses a shared setting yet.</p>}
@@ -288,7 +304,7 @@ function ColorControl({ token }: { token: ColorToken }) {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center gap-2 rounded-md py-0.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="flex w-full items-center gap-2 rounded-md py-0.5 text-left outline-none focus-visible:ring-(length:--focus-width) focus-visible:ring-ring/50"
       >
         <span className="size-6 shrink-0 rounded-md border" style={{ background: value }} />
         <span className="flex-1">
@@ -352,7 +368,13 @@ function ColorControl({ token }: { token: ColorToken }) {
   )
 }
 
-function Dropdown({ label, value, items, onChange }: { label: string; value: string | null; items: { value: string; label: string }[]; onChange: (value: string) => void }) {
+function Dropdown({ label, value, items, onChange }: { label: string; value: string | null; items: { value: string; label: string; group?: string }[]; onChange: (value: string) => void }) {
+  const row = (item: (typeof items)[number]) => (
+    <SelectItem key={item.value} value={item.value}>
+      {item.label}
+    </SelectItem>
+  )
+  const headers = [...new Set(items.map((item) => item.group))]
   return (
     <div className="flex items-center justify-between gap-3">
       <span>{label}</span>
@@ -360,12 +382,17 @@ function Dropdown({ label, value, items, onChange }: { label: string; value: str
         <SelectTrigger size="sm" aria-label={label} className="w-44">
           <SelectValue placeholder="Choose" />
         </SelectTrigger>
-        <SelectContent data-design-studio alignItemWithTrigger={false}>
-          {items.map((item) => (
-            <SelectItem key={item.value} value={item.value}>
-              {item.label}
-            </SelectItem>
-          ))}
+        <SelectContent data-design-studio style={steady} alignItemWithTrigger={false}>
+          {headers.map((header) =>
+            header ? (
+              <SelectGroup key={header}>
+                <SelectLabel>{header}</SelectLabel>
+                {items.filter((item) => item.group === header).map(row)}
+              </SelectGroup>
+            ) : (
+              items.filter((item) => !item.group).map(row)
+            )
+          )}
         </SelectContent>
       </Select>
     </div>
@@ -376,8 +403,11 @@ function FontControl({ role }: { role: FontRole }) {
   const studio = useStudio()
   const value = read(studio, "fonts", role)
   if (value === undefined) return <p className="text-muted-foreground">{fontRoles[role]}: a custom font. Ask Claude to change it.</p>
-  const names = fontNames.includes(value) ? fontNames : [value, ...fontNames]
-  return <Dropdown label={fontRoles[role]} value={value} items={names.map((name) => ({ value: name, label: name }))} onChange={(next) => change("fonts", role, next)} />
+  // The Mono menu lists mono fonts first.
+  const order = Object.entries(fontGroups).sort(([a], [b]) => (role === "mono" ? Number(b === "Mono") - Number(a === "Mono") : 0))
+  const items = order.flatMap(([group, names]) => names.map((name) => ({ value: name, label: name, group })))
+  if (!fontNames.includes(value)) items.unshift({ value, label: value, group: "On This Site" })
+  return <Dropdown label={fontRoles[role]} value={value} items={items} onChange={(next) => change("fonts", role, next)} />
 }
 
 function OptionsTab() {

@@ -3,6 +3,7 @@ import { readdirSync } from "node:fs"
 import path from "node:path"
 
 import { Demos } from "./demos"
+import { MoreDemos } from "./more-demos"
 
 export const metadata: Metadata = { title: "Components" }
 
@@ -16,10 +17,11 @@ export default function ComponentsPage() {
     <div className="mx-auto max-w-page px-gutter py-12">
       <h1 className="heading-1">Components</h1>
       <p className="mt-2 max-w-xl text-muted-foreground">
-        The shadcn parts you will use most, grouped by job. Click them, tab through
-        them, and change them.
+        Every shadcn part, grouped by job. Open the Design Studio and change a setting to
+        see all of them move.
       </p>
       <Demos />
+      <MoreDemos />
       <section aria-labelledby="installed" className="border-t py-10">
         <h2 id="installed" className="heading-2">
           Everything Installed

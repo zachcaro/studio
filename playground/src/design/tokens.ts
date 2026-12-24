@@ -6,12 +6,12 @@ export type NumberToken = {
   min: number
   max: number
   step: number
-  unit: "" | "em" | "rem"
+  unit: "" | "em" | "rem" | "px" | "%"
   help?: string
 }
 export type ColorToken = { kind: "color"; name: string; label: string; on?: string; help?: string }
 export type Token = NumberToken | ColorToken
-export type Group = { title: string; tokens: Token[] }
+export type Group = { title: string; note?: string; tokens: Token[] }
 
 const color = (name: string, label: string, on?: string, help?: string): ColorToken => ({ kind: "color", name, label, on, help })
 const number = (
@@ -64,6 +64,7 @@ export const colorGroups: Group[] = [
       color("input", "Field Border"),
       color("ring", "Focus Ring"),
       color("destructive", "Error or Delete", "background"),
+      color("overlay", "Shade Behind Dialogs"),
     ],
   },
   { title: "Charts", tokens: [1, 2, 3, 4, 5].map((n) => color(`chart-${n}`, `Chart ${n}`)) },
@@ -89,6 +90,8 @@ export const typeGroups: Group[] = [
     tokens: [
       number("text-base", "Size", [0.75, 1.5, 0.0625], "rem"),
       number("text-base--line-height", "Line Height", [1, 2.2, 0.01], ""),
+      number("body-weight", "Weight", [300, 600, 50], ""),
+      number("body-tracking", "Letter Spacing", [-0.05, 0.1, 0.005], "em"),
     ],
   },
   {
@@ -96,6 +99,14 @@ export const typeGroups: Group[] = [
     tokens: [
       number("text-sm", "Size", [0.625, 1.25, 0.0625], "rem", "Buttons, tables and fields"),
       number("text-sm--line-height", "Line Height", [1, 2.2, 0.01], ""),
+      number("weight-medium", "Label Weight", [400, 800, 50], "", "Labels, titles and menu text"),
+    ],
+  },
+  {
+    title: "Tiny Text",
+    tokens: [
+      number("text-xs", "Size", [0.5625, 1, 0.0625], "rem", "Badges, shortcuts and notes"),
+      number("text-xs--line-height", "Line Height", [1, 2, 0.01], ""),
     ],
   },
 ]
@@ -115,34 +126,63 @@ export const layoutGroups: Group[] = [
     tokens: [
       number("page-width", "Page Width", [40, 110, 1], "rem"),
       number("page-gutter", "Side Margin", [0, 6, 0.125], "rem"),
+      number("side-width", "Sidebar Width", [10, 24, 0.5], "rem"),
     ],
   },
+  {
+    title: "Lines and Depth",
+    tokens: [
+      number("line-width", "Border Thickness", [0, 4, 0.5], "px"),
+      number("outline-strength", "Outline Strength", [0, 100, 1], "%", "The thin edge around cards, menus and dialogs"),
+      number("focus-width", "Focus Ring Thickness", [2, 6, 0.5], "px", "Shows keyboard users where they are"),
+      number("shadow-strength", "Shadow Strength", [0, 5, 0.1], ""),
+      number("icon-line", "Icon Line Thickness", [1, 3, 0.25], ""),
+    ],
+  },
+  { title: "Motion", tokens: [number("motion", "Animation Length", [0, 3, 0.1], "", "0 is instant. 2 is twice as slow.")] },
 ]
 
-export const groups = [...colorGroups, ...typeGroups, ...layoutGroups]
+const corners = (name: string, max = 4) => number(`${name}-round`, "Corners", [0, max, 0.1], "")
+export const componentGroups: Group[] = [
+  { title: "Alerts, Items and Messages", note: "Also accordions, toasts, attachments and empty states", tokens: [corners("box")] },
+  { title: "Avatars", tokens: [number("avatar-radius", "Corners", [0, 50, 1], "%", "50% is a circle")] },
+  { title: "Badges", tokens: [corners("badge"), number("badge-weight", "Weight", [400, 800, 50], "")] },
+  {
+    title: "Buttons",
+    note: "Also toggles and sidebar links",
+    tokens: [
+      corners("button"),
+      number("button-scale", "Height", [0.75, 2, 0.05], "", "Keep tap areas at least 24px tall, and near 44px on phones"),
+      number("button-pad", "Side Padding", [0.5, 4, 0.1], ""),
+      number("button-weight", "Weight", [400, 800, 50], ""),
+    ],
+  },
+  {
+    title: "Cards",
+    tokens: [corners("card"), number("card-pad", "Padding", [0.5, 3, 0.1], ""), number("card-lift", "Shadow", [0, 4, 0.1], "")],
+  },
+  { title: "Checkboxes", tokens: [corners("check", 1)] },
+  { title: "Dialogs", note: "Also alert dialogs, sheets and drawers", tokens: [corners("dialog")] },
+  {
+    title: "Fields",
+    note: "Inputs, selects, comboboxes, code entry and text areas",
+    tokens: [corners("field"), number("field-scale", "Height", [0.75, 2, 0.05], "")],
+  },
+  { title: "Menus", note: "Also popovers, tooltips, command menus and navigation menus", tokens: [corners("menu")] },
+  { title: "Switches, Sliders and Progress", tokens: [number("track-radius", "Corners", [0, 1, 0.0625], "rem")] },
+  { title: "Tables", tokens: [number("table-scale", "Row Height", [0.5, 3, 0.1], "")] },
+  { title: "Tabs", tokens: [corners("tabs"), number("tabs-scale", "Height", [0.75, 2, 0.05], "")] },
+]
+
+export const groups = [...colorGroups, ...typeGroups, ...layoutGroups, ...componentGroups]
 export const tokens = new Map(groups.flatMap((group) => group.tokens).map((token) => [token.name, token]))
 
-// Free Google fonts that come in every weight
-export const fontNames = [
-  "Archivo",
-  "Bricolage Grotesque",
-  "DM Sans",
-  "Figtree",
-  "Fraunces",
-  "Geist",
-  "Hanken Grotesk",
-  "Instrument Sans",
-  "Inter",
-  "Literata",
-  "Lora",
-  "Manrope",
-  "Newsreader",
-  "Outfit",
-  "Playfair Display",
-  "Plus Jakarta Sans",
-  "Schibsted Grotesk",
-  "Source Serif 4",
-  "Work Sans",
-]
-export const fontRoles = { heading: "Heading Font", sans: "Body Font" } as const
+// Free Google fonts that come in every weight, grouped the way the menus show them
+export const fontGroups = {
+  "Sans Serif": ["Archivo", "Bricolage Grotesque", "DM Sans", "Figtree", "Geist", "Hanken Grotesk", "Instrument Sans", "Inter", "Manrope", "Outfit", "Plus Jakarta Sans", "Schibsted Grotesk", "Work Sans"],
+  Serif: ["Fraunces", "Literata", "Lora", "Newsreader", "Playfair Display", "Source Serif 4"],
+  Mono: ["Fira Code", "Geist Mono", "JetBrains Mono", "Martian Mono", "Red Hat Mono", "Roboto Mono", "Source Code Pro", "Spline Sans Mono"],
+}
+export const fontNames = Object.values(fontGroups).flat()
+export const fontRoles = { heading: "Heading Font", sans: "Body Font", mono: "Mono Font" } as const
 export type FontRole = keyof typeof fontRoles

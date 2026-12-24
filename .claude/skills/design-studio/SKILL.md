@@ -13,10 +13,10 @@ A panel that appears on every page during `npm run dev`. Alt + D opens it (Optio
 | Colors, sizes and spacing | `src/app/globals.css` |
 | Controls and font list | `src/design/tokens.ts` |
 | Designs being compared | `src/design/options.json` |
-| Fonts in use | `src/design/fonts.ts` |
+| Fonts in use: heading, body and mono | `src/design/fonts.ts` |
 | Saved looks | `src/design/looks.json` |
 
-Zach may have just saved from the panel. Read these files again before editing them.
+Alt + D and the button in the bottom left both open it. Zach may have just saved from the panel. Read these files again before editing them.
 
 ## Keep the Page Editable
 
@@ -26,6 +26,7 @@ The panel only reaches things that use the shared settings:
 - Headings: `heading-1` to `heading-4`, not `text-4xl`
 - Spacing: `py-section`, `gap-group`, `max-w-page`, `px-gutter`
 - Corners: `rounded-md`, `rounded-lg` and similar, not `rounded-[10px]`
+- Components: use the ones in `src/components/ui`. Their files read settings such as `--button-radius`, `--field-scale` and `--card-pad`. If you replace one from shadcn, put those settings back
 
 ## Compare Designs
 
@@ -55,4 +56,4 @@ Add the variable to `:root` in `globals.css`, use it in the page, then add a lin
 
 ## Finish
 
-Compare a few options at a time, then decide. When Zach picks one, delete the losing versions, the `useDesign` call and the entry in `options.json`. Remove `"use client"` if nothing else needs it. Then run `verify`. Nothing undecided goes live.
+Compare a few options at a time, then decide. When Zach picks one, delete the losing versions, the `useDesign` call and the entry in `options.json`. Remove `"use client"` if nothing else needs it. Then run `/impeccable document` if `DESIGN.md` exists, so it matches, and `verify`. Nothing undecided goes live.

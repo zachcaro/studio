@@ -30,7 +30,7 @@ It creates `../projects/oak-hill-golf`, with the Design Studio and every check b
 
 Then, inside the new folder:
 
-1. Write what you learned in step 1 to `brand/brand.md`, including the chosen references: link, style, what to borrow and what to skip. Copy their screenshots to `brand/references/`. Use the headings in the `brand-kit` skill.
+1. Write what you learned in step 1 to `brand/brand.md`, including the chosen references: link, style, what to borrow and what to skip. Put their screenshots in `brand/references/`, with one block each in `brand/references/notes.md`. Use the headings in the `brand-kit` skill.
 2. Run `npm install`, then `npm run build`. Fix any error before going on.
 3. Run `git init -b main`, `git add -A`, and commit. Commit `package-lock.json` too.
 4. Create the private repo: `gh repo create oak-hill-golf --private --source . --push`. If `gh` is missing or signed out, tell Zach to use GitHub Desktop: Add Local Repository, then Publish Repository with "Keep this code private" checked.
@@ -47,4 +47,4 @@ Skills and the Design Studio are copied, so older sites do not change by themsel
 node .claude/skills/new-site/scripts/new-site.mjs oak-hill-golf --update
 ```
 
-It stops if the site has uncommitted work, and leaves the site's own colors, fonts, controls and options alone. Then run `npm run check` in the site, show Zach what changed, and commit.
+It stops if the site has uncommitted work, and leaves the site's own colors, fonts, controls and options alone. It does not touch the components either, since the site may have changed them. Then run `npm run check` in the site, show Zach what changed, and commit.

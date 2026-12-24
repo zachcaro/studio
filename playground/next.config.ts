@@ -2,7 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Files ending in .dev.ts exist only while you work. The live site never gets them.
-  pageExtensions: process.env.NODE_ENV === "development" ? ["dev.ts", "tsx", "ts"] : ["tsx", "ts"],
+  pageExtensions: process.env.NODE_ENV === "development" ? ["dev.tsx", "dev.ts", "tsx", "ts"] : ["tsx", "ts"],
+  // The Design Studio button sits in the bottom left, so the Next.js badge moves over.
+  devIndicators: { position: "bottom-right" },
   cacheComponents: true,
   partialPrefetching: true,
   headers: async () => [

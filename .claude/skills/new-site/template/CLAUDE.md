@@ -5,7 +5,8 @@ A website built with Next.js, React, TypeScript, Tailwind CSS and shadcn/ui (Bas
 ## Read First
 
 - `brand/brand.md`: the business, its voice and its facts
-- `PRODUCT.md` and `DESIGN.md`: created by Impeccable as the work goes on
+- `PRODUCT.md`: who the site is for and why. Impeccable writes it at the start
+- `DESIGN.md`: the look, in words. Impeccable writes it after the first page. If it disagrees with `globals.css`, the code is right
 - `AGENTS.md`, loaded below: before writing Next.js code
 
 @AGENTS.md
@@ -17,9 +18,9 @@ Until `DESIGN.md` exists, the current look is an unstyled placeholder, not the c
 `{{STUDIO_PATH}}` holds Zach's references and glossaries, shared by all his sites. Open only the file you need:
 
 - `references/sites.md` and `references/images/`: sites he likes, by style and use
-- `docs/glossary-visual-styles.md`, `docs/glossary-ui-ux.md`, `docs/glossary-seo.md`, `docs/glossary-code.md`, `docs/glossary-legal.md`, `docs/glossary-security.md`: what he means by a term. Check when he uses a style name or a word that could mean two things.
+- `docs/glossary-visual-styles.md`, `docs/glossary-ui-ux.md`, `docs/glossary-accessibility.md`, `docs/glossary-seo.md`, `docs/glossary-code.md`, `docs/glossary-legal.md`, `docs/glossary-security.md`: what he means by a term. Check when he uses a style name or a word that could mean two things.
 
-The two or three references chosen for this site are in `brand/brand.md`, with screenshots in `brand/references/`. Follow those; do not blend in the rest of the collection. If the studio folder is missing, work from `brand/`.
+The two or three references chosen for this site are in `brand/brand.md`, with screenshots and notes in `brand/references/`. Follow those; do not blend in the rest of the collection. If the studio folder is missing, work from `brand/`.
 
 ## Order of Work
 
@@ -39,7 +40,9 @@ Use `save-to-studio` when Zach finds a reference or term worth keeping.
 - Use `bg-primary` and other tokens, not hex values. Use `heading-1` to `heading-4` for headings, and `py-section`, `gap-group`, `max-w-page` and `px-gutter` for spacing. Anything else is out of the panel's reach.
 - When a layout choice is unclear, offer to add it as a design option instead of guessing. Delete the losing version once Zach picks.
 - Edit styles where they are defined. Never use `!important` or stack override CSS.
-- Button, Input, Select and Slider are installed. The Design Studio needs them, so do not delete them. Add others with `npx shadcn@latest add [name]` when a page needs them.
+- Every shadcn component is already in `src/components/ui`, connected to the Design Studio. Use those before adding anything, and do not reinstall or overwrite them. Unused ones add about 23 KB of styles to the live site and no scripts, so leave them unless speed is a problem at launch. `/components` shows them all while you work.
+- For what shadcn cannot do, such as maps, Sankey charts and diagrams, use the default in the `library` skill.
+- After the look changes, run `/impeccable document` so `DESIGN.md` matches the code. `npm run check` warns when it is out of date.
 - Base UI components use `render={<Button />}`, not `asChild`.
 - Matching parts look and behave the same everywhere. Headings, buttons and labels use title case.
 - Never invent reviews, prices, awards or facts.

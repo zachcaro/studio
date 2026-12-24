@@ -25,13 +25,13 @@ If the site is already listed, update its row.
 
 ## A Term
 
-1. Search all six glossaries first. Improve an existing row instead of adding a duplicate.
-2. Pick the file: how it feels (`glossary-ui-ux.md`), how it looks (`glossary-visual-styles.md`), how people find it (`glossary-seo.md`), what it is built with (`glossary-code.md`), what could get someone sued (`glossary-legal.md`), or what could get it hacked (`glossary-security.md`). Legal terms need a current official source.
+1. Search all the glossaries first. Improve an existing row instead of adding a duplicate.
+2. Pick the file: how it feels (`glossary-ui-ux.md`), how it looks (`glossary-visual-styles.md`), who can use it (`glossary-accessibility.md`), how people find it (`glossary-seo.md`), what it is built with (`glossary-code.md`), what could get someone sued (`glossary-legal.md`), or what could get it hacked (`glossary-security.md`). Legal terms need a current official source.
 3. Add it to the table it fits, A–Z. If no table fits, add a new heading and table with the same columns.
 
 ## A Library or Lesson
 
-- Library: add it to `.claude/skills/library/libraries.md` in its category, with its license and cost checked.
+- Library: check its license and cost. If it installs through shadcn, add it to `.claude/skills/library/libraries.md` with its `@name`. If not, add it to `outside.md`. Then run `node .claude/skills/library/scripts/registries.mjs sync` to refresh the full list.
 - Lesson: change the one skill or rule it affects. Do not start a notes file.
 
 ## Finish

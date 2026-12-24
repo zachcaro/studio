@@ -11,6 +11,11 @@ const eslintConfig = defineConfig([
     files: ["src/components/ui/**", "src/hooks/use-mobile.ts"],
     rules: { "react-hooks/set-state-in-effect": "warn" },
   },
+  {
+    // Same for the other libraries copied in for the Extras page.
+    files: ["src/components/map.tsx", "src/components/evilcharts/**"],
+    rules: { "react-hooks/refs": "off", "react-hooks/set-state-in-effect": "off", "@typescript-eslint/no-unused-vars": "off" },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

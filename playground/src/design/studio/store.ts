@@ -33,7 +33,7 @@ const start: State = {
   past: [],
   dark: false,
   open: false,
-  side: "right",
+  side: "left",
   message: "",
 }
 
@@ -68,11 +68,12 @@ function show({ root, dark, fonts, options: choices }: Design) {
   const faces: Values = {}
   if (fonts.sans) faces["font-sans"] = `"${fonts.sans}", sans-serif`
   if (fonts.heading) faces["font-display"] = `"${fonts.heading}", sans-serif`
+  if (fonts.mono) faces["font-mono"] = `"${fonts.mono}", monospace`
   // A value that .dark also sets belongs to light mode only.
   const lightOnly = Object.fromEntries(Object.entries(root).filter(([name]) => name in kept.state.saved.dark))
   const both = Object.fromEntries(Object.entries(root).filter(([name]) => !(name in kept.state.saved.dark)))
   // On a wide screen the page moves over, so the panel never covers it.
-  const room = kept.state.open ? `@media(min-width:64rem){body{padding-${kept.state.side}:21rem}}` : ""
+  const room = kept.state.open ? `@media(min-width:64rem){body{padding-${kept.state.side}:24rem}}` : ""
   kept.sheet.replaceSync([rule(":root", { ...both, ...faces }), rule(":root:not(.dark)", lightOnly), rule(":root.dark", dark), room].join("\n"))
 
   for (const name of Object.values(fonts)) {
@@ -128,7 +129,7 @@ export async function load() {
         draft = empty()
       }
       const ui = localStorage.getItem("design-studio-panel")
-      set({ dark: document.documentElement.classList.contains("dark"), open: ui !== "closed" && ui !== null, side: ui === "left" ? "left" : "right" })
+      set({ dark: document.documentElement.classList.contains("dark"), open: ui !== "closed" && ui !== null, side: ui === "right" ? "right" : "left" })
     }
     draft = changesOnly(draft, saved)
     set({ draft })

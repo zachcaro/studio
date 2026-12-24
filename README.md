@@ -4,10 +4,10 @@ My reference library for designing websites with Claude Code, plus a playground 
 
 | Folder | What It Is |
 |---|---|
-| `docs/` | Six glossaries (UI/UX, visual styles, SEO, code, legal, security) and business templates |
+| `docs/` | Seven glossaries (UI/UX, visual styles, accessibility, SEO, code, legal, security) and business templates |
 | `playground/` | A working Next.js app with every shadcn/ui component and the Design Studio |
 | `references/` | Sites I like, and screenshots |
-| `.claude/skills/` | The skills below, plus my ranked library list in `library/libraries.md` |
+| `.claude/skills/` | The skills below, plus the component library in `library/` |
 | `CLAUDE.md` | Instructions Claude Code reads every session |
 
 ## How the Folders Fit Together
@@ -30,26 +30,53 @@ web/                      a plain folder on your computer, not a Git repo
 | Step | Where | Do This | You Get |
 |---|---|---|---|
 | 1 | Studio | See a site you like? Type `/save-to-studio` with the link and what you like | A reference to borrow from |
-| 2 | Studio | Type `/new-site` and give it a name | A site with the Design Studio, skills and checks built in |
-| 3 | New site | Open its folder in Claude Code and type `/brand-kit` | Real facts, one direction, a home page |
-| 4 | New site | Tune it in the Design Studio. Compare two or three layouts, pick one, delete the rest | A look you chose |
-| 5 | New site | Build one page at a time. `/library` finds pieces, `/impeccable critique` finds weak spots | Finished pages |
-| 6 | New site | Claude runs `verify` before each commit. You can type `/verify` any time | Problems caught early |
-| 7 | New site | Type `/safety-audit` after adding a form, login, payment or tracking script | Legal and security risks listed |
-| 8 | New site | Type `/deploy` | A preview to approve, then a launch |
-| 9 | Either | Type `/save-to-studio` with what you learned | A better start next time |
+| 2 | Studio | Type `/new-site` and give it a name | A site with every shadcn component, the Design Studio, skills and checks built in |
+| 3 | New site | Put screenshots you like in `brand/references/` and say what you like about each in `notes.md` | A mood board Claude can follow |
+| 4 | New site | Open its folder in Claude Code and type `/brand-kit` | Real facts, one direction, a home page |
+| 5 | New site | Tune it in the Design Studio. Compare two or three layouts, pick one, delete the rest | A look you chose |
+| 6 | New site | Build one page at a time. `/library` finds pieces, `/impeccable critique` finds weak spots | Finished pages |
+| 7 | New site | Claude runs `verify` before each commit. You can type `/verify` any time | Problems caught early |
+| 8 | New site | Type `/safety-audit` after adding a form, login, payment or tracking script | Legal and security risks listed |
+| 9 | New site | Type `/deploy` | A preview to approve, then a launch |
+| 10 | Either | Type `/save-to-studio` with what you learned | A better start next time |
 
 Skills and the Design Studio are copied into each site. To give an older site the newest ones, ask Claude in the studio to "update oak-hill-golf". Its own colors, fonts and options stay as they are.
 
+## What Each File in a Site Is For
+
+| File | Answers | Written By |
+|---|---|---|
+| `AGENTS.md` | Where to find the right Next.js docs | Next.js. Leave it alone |
+| `brand/brand.md` | What is true about the business? | `/brand-kit`, checked by you |
+| `brand/references/` | What do I like? | You: screenshots plus `notes.md` |
+| `CLAUDE.md` | What rules does Claude follow here? | The studio |
+| `DESIGN.md` | How does it look, and why? | `/impeccable document`, after the first page |
+| `PRODUCT.md` | Who is it for, and what should they do? | `/impeccable init`, during `/brand-kit` |
+
+The real colors, fonts and sizes live in the code, where the Design Studio saves them. `DESIGN.md` describes them. `npm run check` warns when it is out of date.
+
+## Business Templates
+
+Blanks in `docs/business/`. None are needed until a real client is interested, and none go to a client as they are.
+
+| File | Who Sees It | What To Do |
+|---|---|---|
+| `contract.md` | A lawyer | A list of points for a real contract. Not a contract |
+| `pricing.md` | Only you | Work out your price |
+| `proposal.md` | The client | Ask Claude to fill it in, paste it into Google Docs, send it as a PDF |
+
+Keep filled-in copies in Google Drive, not in this repo.
+
 ## The Design Studio
 
-A panel on every page while you work. Run `npm run dev`, then press Alt + D (Option + D on a Mac). It never appears on the live site.
+A panel on every page while you work. Run `npm run dev`, then press the button in the bottom left, or Alt + D (Option + D on a Mac). It never appears on the live site.
 
 | Tab | What You Can Change |
 |---|---|
 | Colors | Every light and dark mode color, in OKLCH, with a warning when text is too hard to read |
-| Type | Fonts, and the size, weight, line height and letter spacing of each heading and body text |
-| Layout | Corners, density, section spacing, gaps, page width and margins |
+| Type | Heading, body and mono fonts, and the size, weight, line height and letter spacing of each |
+| Layout | Corners, density, spacing, page width, lines, shadows and motion speed |
+| Components | Buttons, fields, cards, menus, windows, badges, tabs and other shadcn parts, one kind at a time |
 | Options | Designs to compare, View As for user roles, and saved looks |
 
 - Changes are a preview until you press **Save to Code**. Then they are written into the real files.
@@ -92,7 +119,8 @@ npm run dev
 Open http://localhost:3000.
 
 - `/` is a plain sample page. Try the Design Studio here
-- `/components` shows the common components
+- `/components` shows every shadcn component. New sites have this page too, only while you work
+- `/extras` shows the defaults for what shadcn cannot do: a map, a diagram, a Sankey chart and a heatmap
 - `/scratch` is a blank page to mess with: `playground/src/app/scratch/page.tsx`
 
 To practice design here: `/impeccable critique playground/src/app/page.tsx`

@@ -31,6 +31,7 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-overlay: var(--overlay);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -50,6 +51,19 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --default-border-width: var(--line-width);
+  --font-weight-medium: var(--weight-medium);
+  --shadow-sm: 0 1px 3px 0 oklch(0 0 0 / calc(10% * var(--shadow-strength))), 0 1px 2px -1px oklch(0 0 0 / calc(10% * var(--shadow-strength)));
+  --shadow-md: 0 4px 6px -1px oklch(0 0 0 / calc(10% * var(--shadow-strength))), 0 2px 4px -2px oklch(0 0 0 / calc(10% * var(--shadow-strength)));
+  --shadow-lg: 0 10px 15px -3px oklch(0 0 0 / calc(10% * var(--shadow-strength))), 0 4px 6px -4px oklch(0 0 0 / calc(10% * var(--shadow-strength)));
+  --shadow-xl: 0 20px 25px -5px oklch(0 0 0 / calc(10% * var(--shadow-strength))), 0 8px 10px -6px oklch(0 0 0 / calc(10% * var(--shadow-strength)));
+  --transition-duration-100: calc(100ms * var(--motion));
+  --transition-duration-150: calc(150ms * var(--motion));
+  --transition-duration-200: calc(200ms * var(--motion));
+  --transition-duration-250: calc(250ms * var(--motion));
+  --transition-duration-300: calc(300ms * var(--motion));
+  --transition-duration-450: calc(450ms * var(--motion));
+  --default-transition-duration: calc(150ms * var(--motion));
 }
 
 :root {
@@ -77,6 +91,7 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
+  --overlay: oklch(0 0 0 / 10%);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -86,14 +101,20 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
   --page-width: 64rem;
+  --side-width: 16rem;
   --page-gutter: 1rem;
   --section-gap: 4rem;
   --group-gap: 1rem;
   --spacing: 0.25rem;
   --text-base: 1rem;
   --text-base--line-height: 1.5;
+  --body-weight: 400;
+  --body-tracking: 0em;
   --text-sm: 0.875rem;
   --text-sm--line-height: 1.43;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.3333;
+  --weight-medium: 500;
   --h1-size: 3rem;
   --h1-weight: 600;
   --h1-leading: 1.1;
@@ -110,6 +131,32 @@
   --h4-weight: 600;
   --h4-leading: 1.4;
   --h4-tracking: 0em;
+  --line-width: 1px;
+  --outline-strength: 10%;
+  --focus-width: 3px;
+  --shadow-strength: 1;
+  --motion: 1;
+  --icon-line: 2;
+  --button-round: 1;
+  --button-scale: 1;
+  --button-pad: 1;
+  --button-weight: 500;
+  --field-round: 1;
+  --field-scale: 1;
+  --card-round: 1.4;
+  --card-pad: 1;
+  --card-lift: 0;
+  --box-round: 1;
+  --menu-round: 1;
+  --dialog-round: 1.4;
+  --badge-round: 2.6;
+  --badge-weight: 500;
+  --check-round: 0.4;
+  --track-radius: 1rem;
+  --avatar-radius: 50%;
+  --tabs-round: 1;
+  --tabs-scale: 1;
+  --table-scale: 1;
 }
 
 .dark {
@@ -136,6 +183,7 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
+  --overlay: oklch(0 0 0 / 10%);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
@@ -147,11 +195,29 @@
 }
 
 @layer base {
+  /* Each component's corners follow Border Radius, times its own setting. */
+  :root {
+    --button-radius: calc(var(--radius) * var(--button-round));
+    --field-radius: calc(var(--radius) * var(--field-round));
+    --card-radius: calc(var(--radius) * var(--card-round));
+    --card-shadow: 0 1px 2px oklch(0 0 0 / calc(4% * var(--card-lift))), 0 8px 24px -8px oklch(0 0 0 / calc(16% * var(--card-lift)));
+    --box-radius: calc(var(--radius) * var(--box-round));
+    --menu-radius: calc(var(--radius) * var(--menu-round));
+    --dialog-radius: calc(var(--radius) * var(--dialog-round));
+    --badge-radius: calc(var(--radius) * var(--badge-round));
+    --check-radius: calc(var(--radius) * var(--check-round));
+    --tabs-radius: calc(var(--radius) * var(--tabs-round));
+  }
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-base text-foreground;
+    font-weight: var(--body-weight);
+    letter-spacing: var(--body-tracking);
+  }
+  .lucide {
+    stroke-width: var(--icon-line);
   }
   html {
     @apply font-sans;

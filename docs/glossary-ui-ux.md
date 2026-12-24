@@ -68,17 +68,9 @@ UI (user interface) is what people see and touch. UX (user experience) is how ea
 | Duration | How long a movement lasts. | "Keep menu animations between 150 and 250ms." |
 | Easing | How movement speeds up and slows down. | "Use ease-out for things entering, so they arrive softly." |
 | Parallax | Layers moving at different speeds on scroll. | "Add very light parallax to the hero photo only." |
-| Reduced Motion | A device setting for people who want less movement. | "Respect reduced motion: fade instead of slide." |
 | Scroll-Triggered Animation | Something that plays when it scrolls into view. | "Use one scroll-triggered reveal, not one on every section." |
 | Shared Element Transition | One item morphing between two views. | "Use a shared element transition from the thumbnail to the full photo." |
 | Spring | Movement that acts like a real spring. | "Use a spring with almost no bounce for the drawer." |
 | Stagger | Items animating one after another. | "Stagger the list items by about 40ms." |
 
-## Access
-
-| Term | Plain Meaning | How To Say It To Claude |
-|---|---|---|
-| Accessibility (a11y) | People with disabilities can use the site. | "Check accessibility: keyboard, labels, contrast and headings." |
-| Alt Text | A written description of an image. | "Write alt text that says what the photo shows. Leave it empty if decorative." |
-| Contrast Ratio | How much text stands out from its background. | "Keep body text at 4.5:1 contrast or better." |
-| Semantic HTML | Using the right tag for the job, such as a real button. | "Use semantic HTML: buttons for actions, links for pages." |
+For keyboards, screen readers and contrast, see `glossary-accessibility.md`.
