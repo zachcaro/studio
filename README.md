@@ -4,7 +4,7 @@ My reference library for designing websites with Claude Code, plus a playground 
 
 | Folder | What It Is |
 |---|---|
-| `docs/` | Seven glossaries (UI/UX, visual styles, accessibility, SEO, code, legal, security) and business templates |
+| `docs/` | Seven glossaries (UI/UX, visual styles, accessibility, SEO, code, legal, security) and business templates, plus the default services in `stack.md` |
 | `playground/` | A working Next.js app with every shadcn/ui component and the Design Studio |
 | `references/` | Sites I like, and screenshots |
 | `.claude/skills/` | The skills below, plus the component library in `library/` |

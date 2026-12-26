@@ -49,7 +49,7 @@ Then run `/impeccable audit` for accessibility. For speed, run `npm run build` a
 
 ## 5. Preview, Then Launch
 
-Default host: Vercel. Its free plan is for personal, non-commercial use, so client sites need Pro. Confirm current terms and price first: https://vercel.com/pricing
+Default host: Vercel, and Porkbun for domains. `docs/stack.md` in the studio has the details. Its free plan is for personal, non-commercial use, so client sites need Pro. Confirm current terms and price first: https://vercel.com/pricing
 
 1. Connect the repo and deploy a preview. Vercel hides previews from search, so a `noindex` FAIL is expected there but not on the live site.
 2. Get approval on the preview link.
