@@ -106,7 +106,7 @@ for (const list of [pkg.dependencies, pkg.devDependencies]) for (const dep of ex
 writeJson(path.join(site, "package.json"), pkg)
 
 const title = name.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" ")
-for (const file of ["CLAUDE.md", "README.md", "src/lib/site.ts"]) {
+for (const file of ["CLAUDE.md", "README.md", "src/lib/site.ts", "docs/plan.md", "docs/data.md", "docs/app.md", "docs/launch.md"]) {
   const target = path.join(site, file)
   writeFileSync(target, readFileSync(target, "utf8").replaceAll("{{SITE_NAME}}", title))
 }
