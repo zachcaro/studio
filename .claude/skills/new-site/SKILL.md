@@ -31,9 +31,10 @@ It creates `../projects/oak-hill-golf`, with the Design Studio and every check b
 Then, inside the new folder:
 
 1. Write what you learned in step 1 to `brand/brand.md`, including the chosen references: link, style, what to borrow and what to skip. Put their screenshots in `brand/references/`, with one block each in `brand/references/notes.md`. Use the headings in the `brand-kit` skill.
-2. Run `npm install`, then `npm run build`. Fix any error before going on.
-3. Run `git init -b main`, `git add -A`, and commit. Commit `package-lock.json` too.
-4. Create the private repo: `gh repo create oak-hill-golf --private --source . --push`. If `gh` is missing or signed out, tell Zach to use GitHub Desktop: Add Local Repository, then Publish Repository with "Keep this code private" checked.
+2. Draft `docs/plan.md` from what you know. Leave unknowns blank and list them for Zach. For a client, the plan needs their written approval before pages are built. For Zach's own or concept sites, his yes is enough.
+3. Run `npm install`, then `npm run build`. Fix any error before going on.
+4. Run `git init -b main`, `git add -A`, and commit. Commit `package-lock.json` too.
+5. Create the private repo: `gh repo create oak-hill-golf --private --source . --push`. If `gh` is missing or signed out, tell Zach to use GitHub Desktop: Add Local Repository, then Publish Repository with "Keep this code private" checked.
 
 ## 3. Hand Off
 

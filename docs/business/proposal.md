@@ -10,6 +10,8 @@
 
 - [Page or feature, and why it helps]
 
+The full feature list is in the plan you approve before building starts. Later changes are priced separately.
+
 ## What I Need From You
 
 - [Logo, photos, hours, prices, logins, one person who approves]

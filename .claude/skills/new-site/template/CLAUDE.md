@@ -4,6 +4,7 @@ A website built with Next.js, React, TypeScript, Tailwind CSS and shadcn/ui (Bas
 
 ## Read First
 
+- `docs/plan.md`: goal, features, pages and build order. Do not build pages until Zach confirms it is approved
 - `brand/brand.md`: the business, its voice and its facts
 - `PRODUCT.md`: who the site is for and why. Impeccable writes it at the start
 - `DESIGN.md`: the look, in words. Impeccable writes it after the first page. If it disagrees with `globals.css`, the code is right
@@ -12,6 +13,12 @@ A website built with Next.js, React, TypeScript, Tailwind CSS and shadcn/ui (Bas
 @AGENTS.md
 
 Until `DESIGN.md` exists, the current look is an unstyled placeholder, not the client's brand. Treat the design as new work. Do not preserve or document the default font, grays or layout.
+
+## This Site's Documents
+
+- `docs/data.md`: what is collected, account owners and ways in. Update it in the same change as any form, script or service
+- `docs/launch.md`: must be ticked before going live
+- `docs/app.md`: only for logins or saved records. Delete it otherwise
 
 ## Zach's Studio
 

@@ -16,4 +16,6 @@ This is not a contract and not legal advice. Have a lawyer in your state write o
 | Support | What is covered after launch, and for how long |
 | Privacy and Accessibility | Who is responsible for what |
 | Ending Early | Notice, final payment, handover |
+| Approvals | The client approves the plan and each stage in writing |
+| Data | What you handle for them, and who tells whom after a leak |
 | Liability | Limits, for the lawyer to write |

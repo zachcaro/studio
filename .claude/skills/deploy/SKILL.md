@@ -6,6 +6,8 @@ argument-hint: "[check | preview | launch]"
 
 # Deploy
 
+If the site has `docs/launch.md`, work through it and do not launch with an unticked box.
+
 Run in order. Fix problems in the code, then check again. Never publish to a live domain, buy anything or change DNS without a clear yes from Zach.
 
 First read the Next.js guides for this version in `node_modules/next/dist/docs/` before touching metadata, caching or images.
