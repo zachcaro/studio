@@ -14,6 +14,7 @@ Read only the file the task needs.
 - `docs/glossary-legal.md`: how to stay out of legal trouble
 - `docs/glossary-security.md`: how to avoid being hacked
 - `docs/stack.md`: which hosting, domain, database and other services to use
+- `docs/app-rules.md`: extra rules for a site with logins or saved records
 - `docs/business/`: blank pricing, proposal and contract templates
 - `references/sites.md` and `references/images/`: sites Zach likes, and why
 - `playground/`: Next.js, React, TypeScript, Tailwind CSS and shadcn/ui (Base UI)

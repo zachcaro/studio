@@ -25,6 +25,8 @@ const secrets = [
   ["SendGrid key", "SG\\.[A-Za-z0-9_-]{20,}\\.[A-Za-z0-9_-]{20,}"],
   ["Slack token", "xox[abprs]-[A-Za-z0-9-]{20,}"],
   ["Stripe secret key", "(sk|rk)_live_[A-Za-z0-9]{20,}"],
+  ["Stripe webhook secret", "whsec_[A-Za-z0-9]{24,}"],
+  ["Supabase secret key", "sb_secret_[A-Za-z0-9_-]{20,}"],
 ]
 const findSecrets = (text) => secrets.filter(([, pattern]) => new RegExp(pattern).test(text)).map(([name]) => name)
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 1e9, stdio: ["ignore", "pipe", "ignore"] })

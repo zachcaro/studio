@@ -11,4 +11,4 @@ Press Alt + D (Option + D on a Mac) for the Design Studio: colors, type, spacing
 
 `npm run check` runs every automatic check.
 
-Work in this order in Claude Code: `/brand-kit`, then one page at a time with the Design Studio and `/library`, then `/safety-audit`, then `/deploy`.
+Work in this order in Claude Code: approve `docs/plan.md`, then `/brand-kit`, then one page at a time with the Design Studio and `/library`, then `/safety-audit`, then `/deploy`.

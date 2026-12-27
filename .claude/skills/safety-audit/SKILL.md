@@ -18,7 +18,7 @@ Read the code first, then ask only what it cannot tell you:
 - Where are its customers? Any in the UK or EU? Any children?
 - Does it take payments, memberships, deposits, logins or uploads?
 
-Write a short **data list**: each thing collected, where it goes, who can see it, how long it is kept. Include forms, email, analytics, maps, video, chat, fonts and booking tools. The privacy policy and half of this audit come from it. Keep it in `docs/data.md` if the site has one.
+Write a short **data list**: each thing collected, where it goes, who can see it, how long it is kept. Include forms, email, analytics, maps, video, chat, fonts and booking tools. The privacy policy and half of this audit come from it. Keep it in the Data Collected table in `docs/launch.md` if the site has one.
 
 ## 2. Run the Checker
 

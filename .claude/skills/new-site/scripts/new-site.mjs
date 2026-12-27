@@ -104,9 +104,11 @@ pkg.name = name
 pkg.scripts = { ...pkg.scripts, check }
 for (const list of [pkg.dependencies, pkg.devDependencies]) for (const dep of extras) delete list[dep]
 writeJson(path.join(site, "package.json"), pkg)
+// The tested versions, so a new site does not pull releases nobody has tried
+copy("package-lock.json")
 
 const title = name.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" ")
-for (const file of ["CLAUDE.md", "README.md", "src/lib/site.ts", "docs/plan.md", "docs/data.md", "docs/app.md", "docs/launch.md"]) {
+for (const file of ["CLAUDE.md", "README.md", "src/lib/site.ts", "docs/plan.md", "docs/launch.md"]) {
   const target = path.join(site, file)
   writeFileSync(target, readFileSync(target, "utf8").replaceAll("{{SITE_NAME}}", title))
 }
@@ -115,6 +117,8 @@ for (const file of ["CLAUDE.md", "README.md", "src/lib/site.ts", "docs/plan.md",
 const studioPath = path.relative(site, studio).replaceAll("\\", "/")
 const claudeFile = path.join(site, "CLAUDE.md")
 writeFileSync(claudeFile, readFileSync(claudeFile, "utf8").replaceAll("{{STUDIO_PATH}}", studioPath))
-writeJson(path.join(site, ".claude/settings.json"), { permissions: { additionalDirectories: [studioPath] } })
+// The studio's safety rules come along: no reading secrets files, and ask before installing components
+const { permissions } = readJson(path.join(studio, ".claude/settings.json"))
+writeJson(path.join(site, ".claude/settings.json"), { permissions: { ...permissions, additionalDirectories: [studioPath] } })
 
 console.log(`Created ${site}`)

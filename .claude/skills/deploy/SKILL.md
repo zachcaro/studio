@@ -6,7 +6,7 @@ argument-hint: "[check | preview | launch]"
 
 # Deploy
 
-If the site has `docs/launch.md`, work through it and do not launch with an unticked box.
+If the site has `docs/launch.md`, work through it and do not launch with an unticked box. The same goes for `docs/app.md`. A site with logins or saved records must have one, copied from the studio's `docs/app-rules.md`.
 
 Run in order. Fix problems in the code, then check again. Never publish to a live domain, buy anything or change DNS without a clear yes from Zach.
 

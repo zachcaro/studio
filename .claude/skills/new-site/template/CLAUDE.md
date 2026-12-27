@@ -6,7 +6,7 @@ A website built with Next.js, React, TypeScript, Tailwind CSS and shadcn/ui (Bas
 
 - `docs/plan.md`: goal, features, pages and build order. Do not build pages until Zach confirms it is approved
 - `brand/brand.md`: the business, its voice and its facts
-- `PRODUCT.md`: who the site is for and why. Impeccable writes it at the start
+- `PRODUCT.md`: Impeccable's copy of the goal and visitors. Write it from `docs/plan.md`, which wins if they differ. Do not ask Zach again
 - `DESIGN.md`: the look, in words. Impeccable writes it after the first page. If it disagrees with `globals.css`, the code is right
 - `AGENTS.md`, loaded below: before writing Next.js code
 
@@ -16,9 +16,8 @@ Until `DESIGN.md` exists, the current look is an unstyled placeholder, not the c
 
 ## This Site's Documents
 
-- `docs/data.md`: what is collected, account owners and ways in. Update it in the same change as any form, script or service
-- `docs/launch.md`: must be ticked before going live
-- `docs/app.md`: only for logins or saved records. Delete it otherwise
+- `docs/launch.md`: data collected, account owners, ways in and launch checks. Update it in the same change as any form, script or service
+- Logins or saved records: stop and tell Zach. Once agreed, copy `{{STUDIO_PATH}}/docs/app-rules.md` to `docs/app.md` and finish it before launch
 
 ## Zach's Studio
 
@@ -32,12 +31,13 @@ The two or three references chosen for this site are in `brand/brand.md`, with s
 
 ## Order of Work
 
-1. `brand-kit`: collect the brand, set the direction, build one screen at a time with `impeccable`
-2. `design-studio`: compare layouts and tune colors, type and spacing on the real page
-3. `library`: when a page needs a component or motion. `shadcn` installs it.
-4. `safety-audit`: after adding a form, login, payment, embed or tracking script
-5. `verify`: before every commit
-6. `deploy`: before anything goes live
+1. `docs/plan.md`: get it approved first
+2. `brand-kit`: collect the brand, set the direction, build one screen at a time with `impeccable`
+3. `design-studio`: compare layouts and tune colors, type and spacing on the real page
+4. `library`: when a page needs a component or motion. `shadcn` installs it.
+5. `safety-audit`: after adding a form, login, payment, embed or tracking script
+6. `verify`: before every commit
+7. `deploy`: before anything goes live
 
 Use `save-to-studio` when Zach finds a reference or term worth keeping.
 
@@ -56,6 +56,7 @@ Use `save-to-studio` when Zach finds a reference or term worth keeping.
 - Never invent reviews, prices, awards or facts.
 - Ask before adding a login, database, tracker or embed. Each one adds legal or security risk.
 - Never commit secrets, signed documents or private client details.
+- Do not turn on Impeccable hooks, or add a skill, plugin or MCP server, without asking. Each one can run code on this computer.
 - Add each new page to `src/app/sitemap.ts`.
 - Before saying it is done, run `npm run check`, and look at 375px and 1280px widths.
 

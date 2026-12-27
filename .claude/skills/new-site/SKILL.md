@@ -35,6 +35,14 @@ Then, inside the new folder:
 3. Run `npm install`, then `npm run build`. Fix any error before going on.
 4. Run `git init -b main`, `git add -A`, and commit. Commit `package-lock.json` too.
 5. Create the private repo: `gh repo create oak-hill-golf --private --source . --push`. If `gh` is missing or signed out, tell Zach to use GitHub Desktop: Add Local Repository, then Publish Repository with "Keep this code private" checked.
+6. Turn on security alerts and fix requests for the new repo. From the site folder:
+
+```bash
+gh api -X PUT "repos/{owner}/{repo}/vulnerability-alerts"
+gh api -X PUT "repos/{owner}/{repo}/automated-security-fixes"
+```
+
+If that fails, tell Zach to turn on both Dependabot settings in the repo's security settings on GitHub.
 
 ## 3. Hand Off
 

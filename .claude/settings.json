@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Read(.env.local)",
+      "Read(.env.*.local)",
+      "Read(.env.production)",
+      "Read(.env.development)"
+    ],
+    "ask": [
+      "Bash(npx shadcn@latest add *)",
+      "Bash(npx shadcn@latest init *)",
+      "Bash(npx shadcn@latest apply *)"
+    ]
+  }
+}

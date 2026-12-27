@@ -4,7 +4,7 @@ My reference library for designing websites with Claude Code, plus a playground 
 
 | Folder | What It Is |
 |---|---|
-| `docs/` | Seven glossaries (UI/UX, visual styles, accessibility, SEO, code, legal, security) and business templates, plus the default services in `stack.md` |
+| `docs/` | Seven glossaries (UI/UX, visual styles, accessibility, SEO, code, legal, security) and business templates, plus the default services in `stack.md` and app rules in `app-rules.md` |
 | `playground/` | A working Next.js app with every shadcn/ui component and the Design Studio |
 | `references/` | Sites I like, and screenshots |
 | `.claude/skills/` | The skills below, plus the component library in `library/` |
@@ -31,14 +31,15 @@ web/                      a plain folder on your computer, not a Git repo
 |---|---|---|---|
 | 1 | Studio | See a site you like? Type `/save-to-studio` with the link and what you like | A reference to borrow from |
 | 2 | Studio | Type `/new-site` and give it a name | A site with every shadcn component, the Design Studio, skills and checks built in |
-| 3 | New site | Put screenshots you like in `brand/references/` and say what you like about each in `notes.md` | A mood board Claude can follow |
-| 4 | New site | Open its folder in Claude Code and type `/brand-kit` | Real facts, one direction, a home page |
-| 5 | New site | Tune it in the Design Studio. Compare two or three layouts, pick one, delete the rest | A look you chose |
-| 6 | New site | Build one page at a time. `/library` finds pieces, `/impeccable critique` finds weak spots | Finished pages |
-| 7 | New site | Claude runs `verify` before each commit. You can type `/verify` any time | Problems caught early |
-| 8 | New site | Type `/safety-audit` after adding a form, login, payment or tracking script | Legal and security risks listed |
-| 9 | New site | Type `/deploy` | A preview to approve, then a launch |
-| 10 | Either | Type `/save-to-studio` with what you learned | A better start next time |
+| 3 | New site | Read the plan Claude drafts in `docs/plan.md`, and approve it. A client approves it in writing | Agreement on what gets built |
+| 4 | New site | Put screenshots you like in `brand/references/` and say what you like about each in `notes.md` | A mood board Claude can follow |
+| 5 | New site | Open its folder in Claude Code and type `/brand-kit` | Real facts, one direction, a home page |
+| 6 | New site | Tune it in the Design Studio. Compare two or three layouts, pick one, delete the rest | A look you chose |
+| 7 | New site | Build one page at a time. `/library` finds pieces, `/impeccable critique` finds weak spots | Finished pages |
+| 8 | New site | Claude runs `verify` before each commit. You can type `/verify` any time | Problems caught early |
+| 9 | New site | Type `/safety-audit` after adding a form, login, payment or tracking script | Legal and security risks listed |
+| 10 | New site | Type `/deploy` | A preview to approve, then a launch |
+| 11 | Either | Type `/save-to-studio` with what you learned | A better start next time |
 
 Skills and the Design Studio are copied into each site. To give an older site the newest ones, ask Claude in the studio to "update oak-hill-golf". Its own colors, fonts and options stay as they are.
 
@@ -50,8 +51,10 @@ Skills and the Design Studio are copied into each site. To give an older site th
 | `brand/brand.md` | What is true about the business? | `/brand-kit`, checked by you |
 | `brand/references/` | What do I like? | You: screenshots plus `notes.md` |
 | `CLAUDE.md` | What rules does Claude follow here? | The studio |
+| `docs/launch.md` | What data is collected, who owns each account, and is it ready to launch? | Claude, checked by you |
+| `docs/plan.md` | Who is it for, what gets built, and was it approved? | `/new-site` drafts it, you confirm |
 | `DESIGN.md` | How does it look, and why? | `/impeccable document`, after the first page |
-| `PRODUCT.md` | Who is it for, and what should they do? | `/impeccable init`, during `/brand-kit` |
+| `PRODUCT.md` | Impeccable's copy of the goal and visitors | `/impeccable init`, from the plan |
 
 The real colors, fonts and sizes live in the code, where the Design Studio saves them. `DESIGN.md` describes them. `npm run check` warns when it is out of date.
 

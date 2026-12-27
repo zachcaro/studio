@@ -10,7 +10,7 @@ The brand kit is the facts about one business. Impeccable is the designer that u
 
 ## 1. Collect
 
-Look at the current website, logo files and photos before asking anything. Then ask for what is missing, three questions at most at a time.
+Look at the current website, logo files and photos before asking anything. Then ask for what is missing, three questions at most at a time. The goal and visitors are in `docs/plan.md`. Get that approved first, and do not write them again in `brand.md`.
 
 If `brand/brand.md` exists, start from it. Save files in `brand/`: `logo/`, `photos/`, `references/` (the mood board: screenshots plus `notes.md`), and `brand.md` with this shape:
 
@@ -19,9 +19,6 @@ If `brand/brand.md` exists, start from it. Save files in `brand/`: `logo/`, `pho
 
 ## Facts
 Name, address, phone, hours, services, prices. Note where each came from.
-
-## Customers
-Who comes here, and the one thing the site should get them to do.
 
 ## Look
 Logo files, exact colors, fonts, and what must not change.
@@ -42,7 +39,7 @@ What the client still owes.
 
 ## 2. Set the Direction
 
-1. Run `/impeccable init`. It writes `PRODUCT.md`: the business, its customers and the facts.
+1. Run `/impeccable init`. It writes `PRODUCT.md`. Fill it from `docs/plan.md` and `brand/brand.md` instead of asking again.
 2. Read `brand/references/notes.md` and look at every screenshot next to it. Follow the notes: "Like" says what to borrow, "Skip" says what to leave. If Zach drops in images without notes, ask what he likes about each and write it down. If none are chosen, suggest two or three from the studio's `references/sites.md`. Give each one job, such as type from one and photo layout from another, so styles do not get mixed.
 3. Propose one visual direction in three sentences, based on something true about the place. Get a yes before building.
 4. Put colors, sizes, spacing and radius in the site's `globals.css`, and fonts in `src/design/fonts.ts`. Zach can then tune them in the Design Studio (Alt + D). Set text and background pairs together and check contrast (4.5:1 for body text).

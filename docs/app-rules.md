@@ -1,6 +1,6 @@
-# {{SITE_NAME}} App Rules
+# App Rules
 
-**Only for sites with logins, saved records or staff tools.** For a simple website, delete this file. An app is scoped and priced separately.
+**Only for sites with logins, saved records or staff tools.** Copy this into that site as `docs/app.md`. A simple website never needs it. An app is scoped and priced separately.
 
 ## Who Can Do What
 
